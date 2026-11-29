@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Материалы для подготовки к экзамену по патологической анатомии</title>
+<meta name="description" content="Материалы для подготовки к экзамену по патологической анатомии: атлас микропрепаратов, теория, методические пособия, чек-лист экзамена">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%AC%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f1f5f9; --card:#ffffff; --ink:#0f172a; --muted:#64748b;
+  --accent:#0f766e; --accent-dark:#115e59; --accent-soft:#ccfbf1;
+  --border:#e2e8f0; --danger:#b91c1c; --warn:#92400e;
+  --radius:14px; --shadow:0 1px 3px rgba(15,23,42,.08),0 4px 14px rgba(15,23,42,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+
+/* ---------- шапка ---------- */
+header{background:linear-gradient(135deg,#134e4a 0%,#0f766e 55%,#0d9488 100%);color:#fff;
+  padding:18px 16px 0;box-shadow:var(--shadow);position:sticky;top:0;z-index:50}
+.hwrap{max-width:1200px;margin:0 auto}
+.hbrand{display:flex;align-items:center;gap:14px}
+.logo{width:46px;height:46px;flex:0 0 auto;border-radius:12px;background:rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;font-size:26px}
+h1{font-size:1.25rem;font-weight:700;letter-spacing:.2px}
+nav{display:flex;gap:6px;margin-top:14px;overflow-x:auto;padding-bottom:0;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{appearance:none;border:none;background:rgba(255,255,255,.12);color:#e0f2f1;font:inherit;
+  font-size:.9rem;font-weight:600;padding:10px 16px;border-radius:12px 12px 0 0;cursor:pointer;
+  white-space:nowrap;transition:.15s}
+nav button:hover{background:rgba(255,255,255,.22)}
+nav button.active{background:var(--bg);color:var(--accent-dark)}
+
+main{max-width:1200px;margin:0 auto;padding:20px 16px 60px}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+
+/* ---------- тулбол атласа ---------- */
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px}
+.searchbox{position:relative;flex:1 1 260px;min-width:220px}
+.searchbox svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;
+  stroke:var(--muted);fill:none;stroke-width:2}
+.searchbox input{width:100%;padding:11px 14px 11px 38px;font:inherit;font-size:.95rem;border-radius:12px;
+  border:1.5px solid var(--border);background:var(--card);outline:none;transition:.15s}
+.searchbox input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.selfcheck{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--border);
+  border-radius:12px;padding:8px 14px;cursor:pointer;user-select:none;font-size:.9rem;font-weight:600;transition:.15s}
+.selfcheck:hover{border-color:var(--accent)}
+.switch{width:40px;height:22px;border-radius:999px;background:#cbd5e1;position:relative;transition:.2s;flex:0 0 auto}
+.switch::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;top:3px;left:3px;
+  transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.selfcheck.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-dark)}
+.selfcheck.on .switch{background:var(--accent)}
+.selfcheck.on .switch::after{left:21px}
+.hint-selfcheck{font-size:.78rem;color:var(--warn);margin:-6px 0 10px 2px;display:none}
+.hint-selfcheck.show{display:block}
+
+/* ---------- фильтры ---------- */
+.filters{margin-bottom:16px}
+.seg{display:inline-flex;background:var(--card);border:1.5px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:10px}
+.seg button{appearance:none;border:none;background:transparent;font:inherit;font-size:.88rem;font-weight:600;
+  padding:8px 16px;cursor:pointer;color:var(--muted);transition:.15s}
+.seg button.active{background:var(--accent);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:8px}
+.chip{appearance:none;border:1.5px solid var(--border);background:var(--card);border-radius:999px;
+  padding:6px 13px;font:inherit;font-size:.83rem;font-weight:600;color:var(--ink);cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--accent)}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip .cnt{opacity:.65;font-weight:500;margin-left:4px;font-size:.78rem}
+.flabel{font-size:.75rem;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);
+  font-weight:700;margin:6px 0 8px}
+
+/* ---------- сетка карточек ---------- */
+.results{font-size:.85rem;color:var(--muted);margin:2px 2px 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+  cursor:pointer;transition:transform .15s,box-shadow .15s;display:flex;flex-direction:column;border:1px solid transparent}
+.card:hover{transform:translateY(-3px);box-shadow:0 6px 22px rgba(15,118,110,.18);border-color:var(--accent-soft)}
+.thumb{position:relative;aspect-ratio:4/3;background:#e2e8f0;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .num{position:absolute;top:8px;left:8px;background:rgba(15,23,42,.72);color:#fff;font-size:.72rem;
+  font-weight:700;padding:3px 9px;border-radius:999px;backdrop-filter:blur(3px)}
+.thumb .photos{position:absolute;bottom:8px;right:8px;background:rgba(15,23,42,.72);color:#fff;font-size:.72rem;
+  padding:3px 9px;border-radius:999px;backdrop-filter:blur(3px)}
+.cbody{padding:13px 14px 15px;display:flex;flex-direction:column;gap:8px;flex:1}
+.badges{display:flex;flex-wrap:wrap;gap:5px}
+.badge{font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:999px;background:#f1f5f9;color:#334155}
+.badge.course{background:#e0f2fe;color:#075985}
+.badge.topic{background:var(--accent-soft);color:var(--accent-dark)}
+.badge.stain{background:#fef3c7;color:var(--warn)}
+.cname{font-size:.98rem;font-weight:700;line-height:1.35;min-height:2.6em}
+.csec{font-size:.76rem;color:var(--muted)}
+.csnippet{font-size:.82rem;color:#475569;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* самопроверка: размытие названия */
+.q-name{transition:filter .25s;border-radius:6px}
+.selfcheck-on .q-name.hidden-name{filter:blur(8px);user-select:none;cursor:pointer;pointer-events:auto}
+.selfcheck-on .q-name.hidden-name:hover{filter:blur(6px)}
+.reveal-overlay{display:none;font-size:.72rem;color:var(--accent-dark);font-weight:700;margin-top:2px}
+.selfcheck-on .reveal-overlay.show{display:block}
+
+/* ---------- пустой результат ---------- */
+.empty{background:var(--card);border:1.5px dashed var(--border);border-radius:var(--radius);
+  padding:48px 24px;text-align:center;color:var(--muted);font-size:.95rem}
+.empty .big{font-size:40px;margin-bottom:10px}
+
+/* ---------- модальное окно ---------- */
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(2px);
+  display:none;align-items:flex-start;justify-content:center;z-index:100;padding:24px 12px;overflow-y:auto}
+.overlay.open{display:flex}
+.modal{background:var(--card);border-radius:18px;max-width:980px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.3);
+  animation:pop .18s ease}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
+.mhead{display:flex;align-items:flex-start;gap:12px;padding:18px 20px 12px;border-bottom:1px solid var(--border);
+  position:sticky;top:0;background:var(--card);border-radius:18px 18px 0 0;z-index:2}
+.mtitle{flex:1}
+.mtitle h2{font-size:1.15rem;line-height:1.3}
+.mtitle .sub{font-size:.8rem;color:var(--muted);margin-top:3px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.mclose{appearance:none;border:none;background:#f1f5f9;width:36px;height:36px;border-radius:10px;font-size:18px;
+  cursor:pointer;color:var(--ink);flex:0 0 auto;line-height:1}
+.mclose:hover{background:#e2e8f0}
+.mbody{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:20px;padding:18px 20px 24px}
+@media(max-width:760px){.mbody{grid-template-columns:1fr}}
+.gallery{min-width:0}
+.gmain{position:relative;aspect-ratio:4/3;background:#0f172a;border-radius:12px;overflow:hidden}
+.gmain img{width:100%;height:100%;object-fit:contain;display:block}
+.gnav{position:absolute;top:50%;transform:translateY(-50%);appearance:none;border:none;width:38px;height:38px;
+  border-radius:50%;background:rgba(255,255,255,.85);font-size:17px;cursor:pointer;color:#0f172a;transition:.15s}
+.gnav:hover{background:#fff}
+.gnav.prev{left:10px}.gnav.next{right:10px}
+.gcount{position:absolute;bottom:10px;right:12px;background:rgba(15,23,42,.72);color:#fff;font-size:.75rem;
+  padding:3px 10px;border-radius:999px}
+.gthumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:4px}
+.gthumbs img{height:56px;border-radius:8px;cursor:pointer;opacity:.65;border:2px solid transparent;flex:0 0 auto;transition:.15s}
+.gthumbs img:hover{opacity:1}
+.gthumbs img.cur{opacity:1;border-color:var(--accent)}
+.msections{display:flex;flex-direction:column;gap:14px;min-width:0}
+.msec{background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+.msec h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px;display:flex;gap:7px;align-items:center}
+.msec p{font-size:.9rem;color:#1e293b;white-space:pre-line}
+.msec.micro h3{color:#0e7490}.msec.macro h3{color:#7c3aed}.msec.stain h3{color:var(--warn)}
+.msec.causes h3{color:#be123c}.msec.comp h3{color:#c2410c}.msec.outcome h3{color:#15803d}
+.msec.captions h3{color:#475569}
+
+/* ---------- теория / вопросы ---------- */
+.placeholder{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 24px;margin-bottom:16px}
+.placeholder h2{font-size:1.15rem;margin-bottom:10px;color:var(--accent-dark)}
+.placeholder p{color:#334155;font-size:.93rem;margin-bottom:10px}
+.placeholder ol,.placeholder ul{margin:0 0 12px 22px;color:#334155;font-size:.92rem}
+.placeholder li{margin-bottom:6px}
+.code{background:#0f172a;color:#e2e8f0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.82rem;border-radius:10px;padding:12px 14px;overflow-x:auto;margin:8px 0}
+.theory-item{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px;margin-bottom:14px}
+.theory-item h2{font-size:1.05rem;color:var(--accent-dark);margin-bottom:8px}
+.theory-item .tcontent{font-size:.93rem;color:#1e293b}
+.qa{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:10px;overflow:hidden}
+.qa summary{padding:14px 18px;font-weight:600;font-size:.93rem;cursor:pointer;list-style:none;position:relative;padding-right:44px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);
+  font-size:1.3rem;color:var(--accent);font-weight:700}
+.qa[open] summary::after{content:"–"}
+.qa summary:hover{background:#f8fafc}
+.qa .ans{padding:0 18px 14px;color:#334155;font-size:.9rem;white-space:pre-line}
+.count-note{font-size:.85rem;color:var(--muted);margin-bottom:12px}
+
+/* ---------- теория и практика: аккордеон с номерами ---------- */
+.ttools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.ttools .searchbox{flex:1 1 240px;min-width:200px}
+.tchips{margin-bottom:10px}
+details.qa.theory{border-radius:12px}
+details.qa.theory summary{display:flex;gap:10px;align-items:flex-start}
+details.qa.theory summary::after{top:14px}
+.qnum{flex:0 0 auto;min-width:36px;text-align:center;background:var(--accent-soft);color:var(--accent-dark);
+  font-weight:700;border-radius:8px;padding:2px 8px;font-size:.82rem;margin-top:1px}
+.qtitle{flex:1;font-weight:600;font-size:.93rem;line-height:1.4}
+.ans.html{overflow-x:auto;font-size:.9rem}
+.ans.html p{margin:8px 0}
+.ans.html ul,.ans.html ol{margin:8px 0 8px 22px}
+.ans.html li{margin-bottom:4px}
+.ans.html table{border-collapse:collapse;margin:10px 0;font-size:.84rem}
+.ans.html th,.ans.html td{border:1px solid var(--border);padding:6px 10px;text-align:left}
+.ans.html th{background:#f1f5f9}
+details.flash{animation:flashbg 1.4s ease}
+@keyframes flashbg{0%{background:#fef9c3}100%{background:transparent}}
+
+/* ---------- экзамен: чек-лист подготовки ---------- */
+.exambar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--card);
+  border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px;margin-bottom:14px}
+.progresswrap{display:flex;align-items:center;gap:10px;flex:1;min-width:200px}
+.progresswrap .count-note{margin:0;white-space:nowrap}
+.pbar{height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden;flex:1}
+.pbar>div{height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .3s}
+.btn-accent{appearance:none;border:none;background:var(--accent);color:#fff;font:inherit;font-weight:600;
+  padding:9px 16px;border-radius:10px;cursor:pointer;transition:.15s}
+.btn-accent:hover{background:var(--accent-dark)}
+.randomcard{background:var(--accent-soft);border:1.5px solid var(--accent);border-radius:12px;
+  padding:14px 16px;margin-bottom:14px;display:none}
+.randomcard.show{display:block}
+.randomcard .rtitle{font-weight:700;margin-bottom:10px;line-height:1.4}
+.chkgroup{margin:18px 2px 8px;font-size:.95rem;color:var(--accent-dark)}
+.chklist{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.chkrow{display:flex;align-items:flex-start;gap:10px;padding:9px 14px;border-bottom:1px solid var(--border);cursor:pointer;font-size:.9rem}
+.chkrow:last-child{border-bottom:none}
+.chkrow:hover{background:#f8fafc}
+.chkrow input[type=checkbox]{margin-top:3px;width:17px;height:17px;accent-color:var(--accent);flex:0 0 auto}
+.chkrow.done .chk-title{color:#94a3b8;text-decoration:line-through}
+.chk-title{flex:1;line-height:1.4}
+.chk-title:hover{color:var(--accent-dark)}
+.infocard{background:#fffbeb;border:1.5px solid #fde68a;border-radius:12px;padding:12px 16px;
+  font-size:.85rem;color:#92400e;margin-bottom:12px}
+
+/* ---------- методические пособия ---------- */
+.gtitle{font-size:1.12rem;color:var(--accent-dark);margin:24px 2px 10px}
+.gblock:first-of-type .gtitle{margin-top:4px}
+.gpages{margin-left:auto;color:var(--muted);font-size:.74rem;flex:0 0 auto;font-weight:500}
+
+/* ---------- вход по логину/паролю ---------- */
+.loginwrap{position:fixed;inset:0;background:linear-gradient(135deg,#134e4a,#0f766e);
+  display:none;align-items:center;justify-content:center;z-index:200;padding:16px}
+.loginwrap.show{display:flex}
+.logincard{background:#fff;border-radius:18px;max-width:400px;width:100%;padding:28px 26px;
+  box-shadow:0 24px 60px rgba(0,0,0,.35);text-align:center}
+.logincard .llogo{font-size:38px;margin-bottom:6px}
+.logincard h2{font-size:1.05rem;color:var(--accent-dark);margin-bottom:6px;line-height:1.35}
+.logincard .lsub{font-size:.8rem;color:var(--muted);margin-bottom:18px}
+.logincard input{width:100%;padding:11px 14px;font:inherit;margin-bottom:10px;
+  border-radius:10px;border:1.5px solid var(--border);outline:none;box-sizing:border-box}
+.logincard input:focus{border-color:var(--accent)}
+.logincard button{width:100%;padding:12px;font:inherit;font-weight:700;color:#fff;
+  background:var(--accent);border:none;border-radius:10px;cursor:pointer;margin-top:4px}
+.logincard button:hover{background:var(--accent-dark)}
+.logincard button:disabled{opacity:.6;cursor:default}
+.lerr{color:var(--danger);font-size:.82rem;min-height:1.2em;margin-top:10px}
+.lstatus{font-size:.82rem;color:var(--accent-dark);margin-top:4px}
+#userbox{position:absolute;top:12px;right:14px;font-size:.78rem;color:#e0f2f1;display:none;
+  white-space:nowrap;text-align:right;z-index:5}
+#userbox span[id]{cursor:pointer;text-decoration:underline;opacity:.9;padding:4px 5px}
+.usep{opacity:.6}
+
+/* окно смены пароля */
+#pwWrap .logincard{max-width:430px}
+#pwWrap textarea{width:100%;height:110px;font-family:ui-monospace,Consolas,monospace;
+  font-size:.72rem;border:1.5px solid var(--border);border-radius:8px;padding:8px;
+  box-sizing:border-box;resize:none;white-space:pre;overflow:auto}
+.pwresult{display:none;text-align:left;margin-top:12px}
+.pwresult.show{display:block}
+.pwresult .hint{font-size:.78rem;color:#334155;margin:8px 0}
+
+.loading{padding:60px 20px;text-align:center;color:var(--muted)}
+.spinner{width:36px;height:36px;border:4px solid var(--border);border-top-color:var(--accent);
+  border-radius:50%;margin:0 auto 14px;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.error-box{background:#fef2f2;border:1.5px solid #fecaca;color:var(--danger);border-radius:var(--radius);
+  padding:20px;font-size:.9rem;max-width:560px;margin:40px auto}
+.error-box b{display:block;margin-bottom:8px}
+
+@media(max-width:640px){
+  h1{font-size:1.05rem}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+  .cname{font-size:.9rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div id="userbox">
+    <span id="uLogin"></span><span class="usep"> · </span><span id="pwLink" title="Установить свой пароль">сменить пароль</span><span class="usep"> · </span><span id="logout" title="Завершить сеанс">выйти</span>
+  </div>
+  <div class="hwrap">
+    <div class="hbrand">
+      <div class="logo">🔬</div>
+      <div>
+        <h1>Патологическая анатомия</h1>
+      </div>
+    </div>
+    <nav id="tabs">
+      <button data-tab="atlas" class="active">Атлас микропрепаратов</button>
+      <button data-tab="theory-common">Общая пат. анатомия</button>
+      <button data-tab="theory-private">Частная пат. анатомия</button>
+      <button data-tab="guides">Методические пособия</button>
+      <button data-tab="exam">Экзаменационные вопросы</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= ВКЛАДКА: АТЛАС ================= -->
+<section id="tab-atlas" class="tab-panel active">
+  <div class="toolbar">
+    <div class="searchbox">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="search" type="search" placeholder="Поиск: название, описание, окраска…" autocomplete="off">
+    </div>
+    <div class="selfcheck" id="selfcheck" role="switch" aria-checked="false" tabindex="0"
+         title="Размывает названия препаратов — попробуйте вспомнить диагноз и кликните, чтобы проверить себя">
+      <div class="switch"></div>
+      <span>Режим самопроверки</span>
+    </div>
+  </div>
+  <div class="hint-selfcheck" id="hintSelfcheck">
+    👁 Названия размыты. Вспомните диагноз по описанию и фото, затем кликните по названию, чтобы проверить себя.
+  </div>
+
+  <div class="filters">
+    <div class="seg" id="courseSeg">
+      <button data-course="all" class="active">Все</button>
+      <button data-course="общая">Общая патология</button>
+      <button data-course="частная">Частная патология</button>
+    </div>
+    <div class="flabel">Темы</div>
+    <div class="chips" id="topicChips"></div>
+    <div class="flabel">Органы и системы</div>
+    <div class="chips" id="sectionChips"></div>
+  </div>
+
+  <div class="results" id="results"></div>
+  <div class="loading" id="loading"><div class="spinner"></div>Загружаю базу препаратов…</div>
+  <div class="error-box" id="loadError" style="display:none">
+    <b>Не удалось загрузить data.json 😕</b>
+    Файл базы должен лежать рядом с index.html. Откройте сайт через локальный сервер
+    (команда из README.md) или после публикации на GitHub Pages — при открытии файла двойным
+    кликом браузер блокирует загрузку данных.
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" style="display:none">
+    <div class="big">🔍</div>
+    Ничего не найдено. Попробуйте изменить поиск или сбросить фильтры.
+  </div>
+</section>
+
+<!-- ================= ВКЛАДКА: ОБЩАЯ ТЕОРИЯ ================= -->
+<section id="tab-theory-common" class="tab-panel">
+  <div id="theoryCommonContent"><div class="loading"><div class="spinner"></div>Проверяю файл theory_common.json…</div></div>
+</section>
+
+<!-- ================= ВКЛАДКА: ЧАСТНАЯ ТЕОРИЯ ================= -->
+<section id="tab-theory-private" class="tab-panel">
+  <div id="theoryPrivateContent"><div class="loading"><div class="spinner"></div>Проверяю файл theory_private.json…</div></div>
+</section>
+
+<!-- ================= ВКЛАДКА: МЕТОДИЧЕСКИЕ ПОСОБИЯ ================= -->
+<section id="tab-guides" class="tab-panel">
+  <div id="guidesContent"><div class="loading"><div class="spinner"></div>Загружаю методические пособия…</div></div>
+</section>
+
+<!-- ================= ВКЛАДКА: ЭКЗАМЕН ================= -->
+<section id="tab-exam" class="tab-panel">
+  <div id="examContent"><div class="loading"><div class="spinner"></div>Готовлю чек-лист экзамена…</div></div>
+</section>
+
+</main>
+<!-- ================= ЭКРАН ВХОДА ================= -->
+<div class="loginwrap" id="loginWrap">
+  <div class="logincard">
+    <div class="llogo">🔬</div>
+    <h2>Материалы для подготовки к экзамену<br>по патологической анатомии</h2>
+    <div class="lsub">Доступ только для студентов группы.<br>Введите ваши логин и пароль.</div>
+    <form id="loginForm">
+      <input id="loginName" placeholder="Логин" autocomplete="username">
+      <input id="loginPass" type="password" placeholder="Пароль" autocomplete="current-password">
+      <button type="submit">Войти</button>
+    </form>
+    <div class="lerr" id="loginErr"></div>
+    <div class="lstatus" id="loginStatus"></div>
+  </div>
+</div>
+
+<!-- ================= СМЕНА ПАРОЛЯ ================= -->
+<div class="loginwrap" id="pwWrap">
+  <div class="logincard">
+    <div class="llogo">🔑</div>
+    <h2>Смена пароля</h2>
+    <div class="lsub" id="pwLogin"></div>
+    <form id="pwForm">
+      <input id="pwCur" type="password" placeholder="Текущий пароль" autocomplete="current-password">
+      <input id="pwNew" type="password" placeholder="Новый пароль (минимум 10 символов)" autocomplete="new-password">
+      <input id="pwNew2" type="password" placeholder="Новый пароль ещё раз" autocomplete="new-password">
+      <button type="submit" id="pwBtn">Сменить пароль</button>
+    </form>
+    <div class="lerr" id="pwErr"></div>
+    <div class="pwresult" id="pwResult">
+      <div class="hint" id="pwHint"></div>
+      <textarea id="pwJson" readonly></textarea>
+      <button type="button" id="pwDownload" style="margin-top:8px">Скачать файл</button>
+      <button type="button" id="pwClose" style="background:#64748b;margin-top:6px">Закрыть</button>
+    </div>
+    <div class="lstatus" id="pwStatus" style="margin-top:8px"></div>
+  </div>
+</div>
+
+<!-- ================= МОДАЛЬНОЕ ОКНО ================= -->
+<div class="overlay" id="overlay">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="mhead">
+      <div class="mtitle">
+        <h2 id="mName"></h2>
+        <div class="sub" id="mSub"></div>
+      </div>
+      <button class="mclose" id="mClose" title="Закрыть (Esc)">✕</button>
+    </div>
+    <div class="mbody">
+      <div class="gallery">
+        <div class="gmain">
+          <img id="gImg" src="" alt="Фото микропрепарата">
+          <button class="gnav prev" id="gPrev" title="Предыдущее фото">‹</button>
+          <button class="gnav next" id="gNext" title="Следующее фото">›</button>
+          <div class="gcount" id="gCount"></div>
+        </div>
+        <div class="gthumbs" id="gThumbs"></div>
+      </div>
+      <div class="msections" id="mSections"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ================================================================
+   Патологическая анатомия — атлас микропрепаратов.
+   Данные: data.json (лежит рядом с index.html, делает parse_pdf.py)
+   Доп. файлы (необязательные): theory_common.json, theory_private.json,
+   questions.json — их структура описана в README.md.
+   ================================================================ */
+
+const $ = s => document.querySelector(s);
+const state = {
+  all: [],                 // все препараты
+  q: "",                   // поисковый запрос
+  course: "all",           // all | общая | частная
+  topic: null,             // выбранная тема или null
+  section: null,           // выбранный орган/система или null
+  selfcheck: false,        // режим самопроверки
+  revealed: new Set(),     // id препаратов, открытых в самопроверке
+  // модальное окно
+  mPrep: null, mImgs: [], mIdx: 0,
+};
+
+/* ---------------- защита: вход по логину/паролю ---------------- */
+const SEC = { mode:"plain", key:null, imgBlob:null, imgHeader:null, urls:{},
+              login:null, json:{} };
+
+const b64buf = b => Uint8Array.from(atob(b), c => c.charCodeAt(0));
+const bufb64 = b => btoa(String.fromCharCode(...new Uint8Array(b)));
+
+async function deriveAES(pw, saltBuf, iter){
+  const base = await crypto.subtle.importKey("raw",
+    new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey(
+    {name:"PBKDF2", salt:saltBuf, iterations:iter, hash:"SHA-256"},
+    base, {name:"AES-GCM", length:256}, false, ["encrypt","decrypt"]);
+}
+async function importAES(rawBuf){
+  return crypto.subtle.importKey("raw", rawBuf, "AES-GCM", false, ["decrypt"]);
+}
+async function decFile(path, key){
+  const r = await fetch(path);
+  if(!r.ok) throw new Error("fetch "+path);
+  const buf = new Uint8Array(await r.arrayBuffer());
+  const iv = buf.slice(4, 16);              // MAGIC(4) + IV(12) + данные
+  return crypto.subtle.decrypt({name:"AES-GCM", iv}, key, buf.slice(16));
+}
+
+function imgSrc(name){
+  if(SEC.mode !== "secure" || !name) return name || "";
+  const k = name.split("/").pop();          // в карте архива — имя без папки
+  if(!SEC.urls[k] && SEC.imgBlob && SEC.imgHeader[k]){
+    const [o, l, mime] = SEC.imgHeader[k];
+    SEC.urls[k] = URL.createObjectURL(
+      SEC.imgBlob.slice(SEC.imgSkip + o, SEC.imgSkip + o + l, mime));
+  }
+  return SEC.urls[k] || "";
+}
+
+async function tryLogin(login, pw){
+  const res = await fetch("users.json", {cache:"no-store"});
+  if(!res.ok) throw new Error("users.json");
+  const conf = await res.json();
+  const u = (conf.users || []).find(x => x.login === login);
+  if(!u) return false;
+  const dk = await deriveAES(pw, b64buf(u.salt), conf.iter || 200000);
+  const rawKey = await crypto.subtle.decrypt(
+    {name:"AES-GCM", iv:b64buf(u.iv)}, dk, b64buf(u.wrap));
+  SEC.key = await importAES(rawKey);
+  SEC.login = login;
+  SEC.rawB64 = bufb64(rawKey);
+  try{
+    sessionStorage.setItem("pa_key", bufb64(rawKey));
+    sessionStorage.setItem("pa_login", login);
+  }catch(_){}
+  return true;
+}
+
+async function unlockAll(statusEl){
+  const st = m => { if(statusEl) statusEl.textContent = m; };
+  st("Расшифровываю атлас…");
+  SEC.json["atlas"] =
+    JSON.parse(new TextDecoder().decode(await decFile("secure/data.enc", SEC.key)));
+  st("Расшифровываю теорию…");
+  SEC.json["theory-common"] =
+    JSON.parse(new TextDecoder().decode(await decFile("secure/theory_common.enc", SEC.key)));
+  SEC.json["theory-private"] =
+    JSON.parse(new TextDecoder().decode(await decFile("secure/theory_private.enc", SEC.key)));
+  SEC.json["practical"] =
+    JSON.parse(new TextDecoder().decode(await decFile("secure/practical.enc", SEC.key)));
+  st("Расшифровываю методички…");
+  SEC.json["guides"] =
+    JSON.parse(new TextDecoder().decode(await decFile("secure/method_guides.enc", SEC.key)));
+  st("Расшифровываю фотографии…");
+  const ib = await decFile("secure/images.enc", SEC.key);
+  const dv = new DataView(ib, 0, 8);
+  const hl = dv.getUint32(0) * 4294967296 + dv.getUint32(4);   // 64-bit длина
+  SEC.imgHeader = JSON.parse(new TextDecoder().decode(new Uint8Array(ib, 8, hl)));
+  SEC.imgSkip = 8 + hl;                    // данные фото начинаются после заголовка
+  SEC.imgBlob = new Blob([ib]);
+}
+
+function showLogin(msg){
+  $("#loginWrap").classList.add("show");
+  if(msg) $("#loginStatus").textContent = msg;
+}
+
+function startApp(){
+  const ub = $("#userbox"), lo = $("#logout");
+  if(SEC.mode === "secure"){
+    ub.style.display = "block";
+    $("#uLogin").textContent = SEC.login || "";
+  }else{
+    ub.style.display = "none";
+  }
+  loadData();
+  Object.keys(DATA_FILES).forEach(k => loadTheory(k));
+  loadGuides();
+  switchTab(["atlas","theory-common","theory-private","guides","exam"]
+    .includes(location.hash.replace("#","")) ? location.hash.replace("#","") : "atlas");
+}
+
+async function boot(){
+  let secure = false;
+  try{
+    const r = await fetch("users.json", {cache:"no-store"});
+    secure = r.ok;
+  }catch(_){}
+  SEC.mode = secure ? "secure" : "plain";
+  if(!secure){
+    startApp();
+    return;
+  }
+  if(!window.crypto || !crypto.subtle){
+    showLogin();
+    $("#loginErr").textContent =
+      "Здесь недоступно шифрование. Откройте сайт по адресу, начинающемуся с https://";
+    return;
+  }
+  const saved = sessionStorage.getItem("pa_key");
+  if(saved){
+    showLogin("Восстанавливаю сеанс…");
+    try{
+      SEC.rawB64 = saved;
+      SEC.key = await importAES(b64buf(saved));
+      SEC.login = sessionStorage.getItem("pa_login") || "";
+      await unlockAll($("#loginStatus"));
+      $("#loginWrap").classList.remove("show");
+      startApp();
+      return;
+    }catch(_){ sessionStorage.removeItem("pa_key"); }
+  }
+  showLogin();
+}
+$("#loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const name = $("#loginName").value.trim();
+  const pw = $("#loginPass").value;
+  const err = $("#loginErr"), st = $("#loginStatus");
+  err.textContent = ""; st.textContent = "";
+  if(!name || !pw){ err.textContent = "Введите логин и пароль."; return; }
+  const btn = $("#loginForm").querySelector("button");
+  btn.disabled = true;
+  let authed = false;
+  try{
+    authed = await tryLogin(name, pw);
+    if(!authed){ err.textContent = "Неверный логин или пароль."; return; }
+    await unlockAll(st);
+    $("#loginWrap").classList.remove("show");
+    $("#loginPass").value = "";
+    startApp();
+  }catch(_){
+    err.textContent = authed
+      ? "Ошибка при расшифровке данных — обновите страницу (F5) и попробуйте снова."
+      : "Неверный логин или пароль.";
+  }finally{
+    btn.disabled = false;
+  }
+});
+$("#logout").addEventListener("click", () => {
+  sessionStorage.removeItem("pa_key");
+  sessionStorage.removeItem("pa_login");
+  location.reload();
+});
+
+/* ---------- смена пароля студентом ---------- */
+async function changePassword(cur, next, iter){
+  const res = await fetch("users.json", {cache:"no-store"});
+  const conf = await res.json();
+  const u = (conf.users||[]).find(x=>x.login===SEC.login);
+  if(!u) throw new Error("Пользователь не найден в списке");
+  const it = iter || conf.iter || 200000;
+  // проверяем текущий пароль: он должен разворачивать ключ
+  const dk = await deriveAES(cur, b64buf(u.salt), it);
+  const raw = await crypto.subtle.decrypt(
+    {name:"AES-GCM", iv:b64buf(u.iv)}, dk, b64buf(u.wrap));
+  const rawB64 = bufb64(raw);
+  // готовим новую обёртку
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const wk = await deriveAES(next, salt, it);
+  const wrap = new Uint8Array(await crypto.subtle.encrypt(
+    {name:"AES-GCM", iv}, wk, raw));
+  // самопроверка: новым паролем ключ должен разворачиваться ровно обратно
+  const chk = await deriveAES(next, salt, it);
+  const back = new Uint8Array(await crypto.subtle.decrypt(
+    {name:"AES-GCM", iv}, chk, wrap));
+  if(bufb64(back) !== rawB64) throw new Error("Самопроверка не пройдена");
+  return {v:1, login:SEC.login, iter:it,
+          salt:bufb64(salt), iv:bufb64(iv), wrap:bufb64(wrap)};
+}
+
+$("#pwLink").addEventListener("click", () => {
+  if(SEC.mode !== "secure") return;
+  $("#pwLogin").textContent = "Логин: " + (SEC.login || "");
+  ["#pwCur","#pwNew","#pwNew2"].forEach(s=>{ $(s).value=""; });
+  $("#pwErr").textContent = "";
+  $("#pwStatus").textContent = "";
+  $("#pwResult").classList.remove("show");
+  $("#pwForm").style.display = "";
+  $("#pwWrap").classList.add("show");
+});
+$("#pwClose").addEventListener("click", () => {
+  $("#pwWrap").classList.remove("show");
+});
+  $("#pwForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const cur = $("#pwCur").value, n1 = $("#pwNew").value, n2 = $("#pwNew2").value;
+  const err = $("#pwErr"), st = $("#pwStatus");
+  err.textContent = ""; st.textContent = "";
+  $("#pwResult").classList.remove("show");
+  if(!cur || !n1 || !n2){ err.textContent = "Заполните все три поля."; return; }
+  if(n1.length < 10){ err.textContent = "Новый пароль слишком короткий — минимум 10 символов."; return; }
+  if(n1 !== n2){ err.textContent = "Новые пароли не совпадают."; return; }
+  if(n1 === cur){ err.textContent = "Новый пароль совпадает со старым."; return; }
+  const btn = $("#pwBtn");
+  btn.disabled = true; st.textContent = "Меняю…";
+  try{
+    const frag = await changePassword(cur, n1);
+    // 1) автоматический режим: серверный помощник обновляет users.json сам
+    let auto = null;                      // null = помощника нет → запасной режим
+    try{
+      const r = await fetch("/.netlify/functions/change-password", {
+        method:"POST",
+        headers:{ "Content-Type":"application/json" },
+        body: JSON.stringify({ login: SEC.login, currentPassword: cur,
+                               salt: frag.salt, iv: frag.iv, wrap: frag.wrap }),
+      });
+      if(r.ok){
+        const j = await r.json().catch(()=>({}));
+        if(j && j.ok){ auto = { ok:true }; }
+      }else if(r.status === 401 || r.status === 400 || r.status === 429){
+        const j = await r.json().catch(()=>({}));
+        auto = { status:r.status, error:(j && j.error) || "" };
+      }
+      // прочие статусы (404, 501, 502…) — помощника нет, молча уходим в запасной режим
+    }catch(_){ /* сеть недоступна — запасной режим */ }
+    if(auto && auto.ok){
+      $("#pwForm").style.display = "none";
+      $("#pwHint").innerHTML = "✅ <b>Готово!</b> Пароль изменён. Новый пароль начнёт действовать в течение 1–2 минут (сайт обновляется автоматически). До этого момента входите по старому паролю. Запомните новый пароль!";
+      $("#pwJson").value = "";
+      $("#pwDownload").style.display = "none";
+      $("#pwResult").classList.add("show");
+      return;
+    }
+    if(auto){
+      err.textContent = auto.status === 401 ? "Текущий пароль указан неверно."
+                        : (auto.error || "Не удалось изменить пароль, попробуйте позже.");
+      return;
+    }
+    // 2) запасной режим (нет серверного помощника): файл-заявка админу
+    $("#pwHint").innerHTML = "✅ Новый пароль подготовлен. <b>Скачайте файл</b> и отправьте его администратору сайта.<br>⚠️ Вход по-прежнему по старому паролю, пока администратор не применит заявку.";
+    $("#pwJson").value = JSON.stringify(frag);
+    $("#pwDownload").style.display = "";
+    $("#pwForm").style.display = "none";
+    $("#pwResult").classList.add("show");
+    return;
+  }catch(_){
+    err.textContent = "Текущий пароль указан неверно.";
+  }finally{
+    btn.disabled = false; st.textContent = "";
+  }
+});
+$("#pwDownload").addEventListener("click", () => {
+  const name = "password-change-" + (SEC.login || "user") + ".json";
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([$("#pwJson").value], {type:"application/json"}));
+  a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+});
+
+const TOPIC_ICONS = {
+  "Дистрофии":"🧈","Атрофии":"📉","Некроз и инфаркт":"⚠️","Воспаление":"🔥",
+  "Склероз и цирроз":"🧵","Опухоли":"🧬","Амилоидоз":"🧪",
+  "Кровоизлияние и полнокровие":"🩸","Гипертрофия":"💪","Прочее":"📌",
+};
+const STAIN_MISSING = "окраска не указана";
+
+/* ---------------- загрузка данных ---------------- */
+async function loadData(){
+  try{
+    let json;
+    if(SEC.mode === "secure"){
+      json = SEC.json["atlas"];
+    }else{
+      const res = await fetch("data.json");
+      if(!res.ok) throw new Error(res.status);
+      json = await res.json();
+    }
+    state.all = (json.preparations || []).slice();
+    $("#loading").style.display = "none";
+    buildFilters();
+    renderGrid();
+  }catch(e){
+    $("#loading").style.display = "none";
+    $("#loadError").style.display = "block";
+  }
+}
+
+/* ---------------- фильтры ---------------- */
+function uniqSorted(arr){ return [...new Set(arr)].sort((a,b)=>a.localeCompare(b,"ru")); }
+
+function buildFilters(){
+  const topics = uniqSorted(state.all.flatMap(p=>p.topics||[]));
+  const sections = uniqSorted(state.all.map(p=>p.section).filter(Boolean));
+  const cntTopic = t => state.all.filter(p=>(p.topics||[]).includes(t)).length;
+  const cntSec = s => state.all.filter(p=>p.section===s).length;
+
+  $("#topicChips").innerHTML =
+    `<button class="chip ${!state.topic?"active":""}" data-topic="">Все темы <span class="cnt">${state.all.length}</span></button>` +
+    topics.map(t=>`<button class="chip ${state.topic===t?"active":""}" data-topic="${esc(t)}">${esc(t)} <span class="cnt">${cntTopic(t)}</span></button>`).join("");
+
+  $("#sectionChips").innerHTML =
+    `<button class="chip ${!state.section?"active":""}" data-section="">Все органы <span class="cnt">${state.all.length}</span></button>` +
+    sections.map(s=>`<button class="chip ${state.section===s?"active":""}" data-section="${esc(s)}">${esc(s)} <span class="cnt">${cntSec(s)}</span></button>`).join("");
+
+  $("#topicChips").querySelectorAll(".chip").forEach(ch=>{
+    ch.addEventListener("click",()=>{ state.topic = ch.dataset.topic || null; buildFilters(); renderGrid(); });
+  });
+  $("#sectionChips").querySelectorAll(".chip").forEach(ch=>{
+    ch.addEventListener("click",()=>{ state.section = ch.dataset.section || null; buildFilters(); renderGrid(); });
+  });
+}
+
+function filtered(){
+  const q = norm(state.q);
+  return state.all.filter(p=>{
+    if(state.course!=="all" && p.course!==state.course) return false;
+    if(state.topic && !(p.topics||[]).includes(state.topic)) return false;
+    if(state.section && p.section!==state.section) return false;
+    if(q){
+      const hay = norm([p.name,p.micro,p.macro,p.captions,p.causes,p.complications,p.outcome,
+                        p.staining,(p.topics||[]).join(" "),p.section].join(" "));
+      if(!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+function norm(s){ return (s||"").toLowerCase().replace(/ё/g,"е").replace(/\s+/g," ").trim(); }
+function esc(s){ return (s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+/* ---------------- сетка карточек ---------------- */
+function renderGrid(){
+  const list = filtered();
+  $("#results").textContent = list.length
+    ? `Найдено препаратов: ${list.length} из ${state.all.length}`
+    : "";
+  $("#empty").style.display = list.length ? "none" : "block";
+  $("#grid").innerHTML = list.map(p=>{
+    const img = (p.images && p.images[0]) ? imgSrc(p.images[0]) : "";
+    const revealed = state.revealed.has(p.id);
+    const hide = state.selfcheck && !revealed;
+    const badges = [
+      `<span class="badge course">${esc(p.course==="общая"?"Общая":"Частная")}</span>`,
+      ...(p.topics||[]).slice(0,2).map(t=>`<span class="badge topic">${esc(t)}</span>`),
+      p.staining?`<span class="badge stain">${esc(p.staining)}</span>`:"",
+    ].join("");
+    const snippet = esc((p.micro||p.macro||p.causes||"").slice(0,160));
+    return `
+    <article class="card" data-id="${p.id}">
+      <div class="thumb">
+        ${img?`<img loading="lazy" src="${esc(img)}" alt="${esc(p.name)}">`
+             :`<div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:40px">🔬</div>`}
+        <span class="num">${String(p.id).padStart(2,"0")}</span>
+        ${(p.images&&p.images.length>1)?`<span class="photos">📷 ${p.images.length}</span>`:""}
+      </div>
+      <div class="cbody">
+        <div class="badges">${badges}</div>
+        <h3 class="cname">
+          <span class="q-name ${hide?"hidden-name":""}" data-reveal="${p.id}">${esc(p.name)}</span>
+        </h3>
+        <div class="csec">${esc(p.section||"")}</div>
+        <div class="csnippet">${snippet}</div>
+        ${hide?`<div class="reveal-overlay show">👆 кликните, чтобы открыть название</div>`:""}
+      </div>
+    </article>`;
+  }).join("");
+
+  $("#grid").querySelectorAll(".card").forEach(card=>{
+    card.addEventListener("click",e=>{
+      const id = Number(card.dataset.id);
+      const nameEl = e.target.closest(".q-name");
+      if(nameEl && nameEl.classList.contains("hidden-name")){
+        state.revealed.add(Number(nameEl.dataset.reveal));
+        renderGrid();
+        return;
+      }
+      openModal(id);
+    });
+  });
+}
+
+/* ---------------- модальное окно ---------------- */
+function openModal(id){
+  const p = state.all.find(x=>x.id===id);
+  if(!p) return;
+  state.mPrep = p;
+  state.mImgs = p.images||[];
+  state.mIdx = 0;
+
+  const hidden = state.selfcheck && !state.revealed.has(p.id);
+  const nameHtml = hidden
+    ? `<span class="q-name hidden-name" data-reveal="${p.id}" style="display:inline-block">${esc(p.name)}</span>`
+    : esc(p.name);
+  $("#mName").innerHTML = nameHtml;
+  $("#mName").querySelector(".q-name.hidden-name")?.addEventListener("click",e=>{
+    e.stopPropagation();
+    state.revealed.add(p.id);
+    openModal(p.id); renderGrid();
+  });
+
+  const parts = [
+    `<span class="badge course">${esc(p.course==="общая"?"Общая":"Частная")}</span>`,
+    `<span>${esc(p.section||"")}</span>`,
+    ...(p.pages?[`<span>стр. ${esc(p.pages)}</span>`]:[]),
+    ...(p.topics||[]).map(t=>`<span class="badge topic">${esc(t)}</span>`),
+  ];
+  $("#mSub").innerHTML = parts.join("");
+
+  const secs = [];
+  const block = (cls,icon,title,text)=>{
+    if(!text) return;
+    secs.push(`<div class="msec ${cls}"><h3>${icon} ${title}</h3><p>${esc(text)}</p></div>`);
+  };
+  block("stain","🧪","Окраска", p.staining ? p.staining : "");
+  if(!p.staining) secs.push(`<div class="msec stain"><h3>🧪 Окраска</h3><p style="color:#94a3b8">${STAIN_MISSING}</p></div>`);
+  block("micro","🔬","Микроскопическая картина", p.micro);
+  block("macro","🫀","Макроскопическая картина органа", p.macro);
+  block("captions","🏷","Подписи к фото", p.captions);
+  block("causes","⚠️","Причины", p.causes);
+  block("comp","❗","Осложнения", p.complications);
+  block("outcome","📌","Исходы", p.outcome);
+  $("#mSections").innerHTML = secs.join("");
+
+  updateGallery();
+  $("#overlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function updateGallery(){
+  const imgs = state.mImgs;
+  if(!imgs.length){
+    $("#gImg").removeAttribute("src");
+    $("#gImg").alt = "Нет фото";
+    $("#gCount").textContent = "нет фото";
+    $("#gThumbs").innerHTML = "";
+    $("#gPrev").style.display = $("#gNext").style.display = "none";
+    return;
+  }
+  $("#gPrev").style.display = $("#gNext").style.display = imgs.length>1 ? "" : "none";
+  $("#gImg").src = imgSrc(imgs[state.mIdx]);
+  $("#gImg").alt = `${state.mPrep.name} — фото ${state.mIdx+1}`;
+  $("#gCount").textContent = `${state.mIdx+1} / ${imgs.length}`;
+  $("#gThumbs").innerHTML = imgs.map((src,i)=>
+    `<img src="${esc(imgSrc(src))}" data-i="${i}" class="${i===state.mIdx?"cur":""}" alt="миниатюра ${i+1}">`).join("");
+  $("#gThumbs").querySelectorAll("img").forEach(t=>{
+    t.addEventListener("click",()=>{ state.mIdx = Number(t.dataset.i); updateGallery(); });
+  });
+}
+
+function closeModal(){
+  $("#overlay").classList.remove("open");
+  document.body.style.overflow = "";
+  state.mPrep = null;
+}
+$("#mClose").addEventListener("click",closeModal);
+$("#overlay").addEventListener("click",e=>{ if(e.target===$("#overlay")) closeModal(); });
+$("#gPrev").addEventListener("click",()=>{ if(state.mImgs.length){ state.mIdx=(state.mIdx-1+state.mImgs.length)%state.mImgs.length; updateGallery(); }});
+$("#gNext").addEventListener("click",()=>{ if(state.mImgs.length){ state.mIdx=(state.mIdx+1)%state.mImgs.length; updateGallery(); }});
+document.addEventListener("keydown",e=>{
+  if(!$("#overlay").classList.contains("open")) return;
+  if(e.key==="Escape") closeModal();
+  if(e.key==="ArrowLeft") $("#gPrev").click();
+  if(e.key==="ArrowRight") $("#gNext").click();
+});
+
+/* ---------------- самопроверка ---------------- */
+function setSelfcheck(on){
+  state.selfcheck = on;
+  document.body.classList.toggle("selfcheck-on",on);
+  const el = $("#selfcheck");
+  el.classList.toggle("on",on);
+  el.setAttribute("aria-checked",on?"true":"false");
+  $("#hintSelfcheck").classList.toggle("show",on);
+  try{ localStorage.setItem("pa_selfcheck",on?"1":"0"); }catch(_){}
+  renderGrid();
+}
+$("#selfcheck").addEventListener("click",()=>setSelfcheck(!state.selfcheck));
+$("#selfcheck").addEventListener("keydown",e=>{
+  if(e.key===" "||e.key==="Enter"){ e.preventDefault(); setSelfcheck(!state.selfcheck); }
+});
+try{ if(localStorage.getItem("pa_selfcheck")==="1") setSelfcheck(true); }catch(_){}
+
+/* ---------------- поиск, фильтры курса ---------------- */
+let debounce;
+$("#search").addEventListener("input",e=>{
+  clearTimeout(debounce);
+  debounce = setTimeout(()=>{ state.q = e.target.value; renderGrid(); },150);
+});
+$("#courseSeg").querySelectorAll("button").forEach(b=>{
+  b.addEventListener("click",()=>{
+    $("#courseSeg").querySelectorAll("button").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");
+    state.course = b.dataset.course;
+    renderGrid();
+  });
+});
+
+/* ---------------- вкладки: теория, практика, экзамен ---------------- */
+const DATA_FILES = {
+  "theory-common": { file:"theory_common.json", el:"#theoryCommonContent",
+    title:"Общая патологическая анатомия", prefix:"tc", withSections:false,
+    note:"", searchPlaceholder:"Поиск по вопросам 1–35…" },
+  "theory-private": { file:"theory_private.json", el:"#theoryPrivateContent",
+    title:"Частная патологическая анатомия", prefix:"tp", withSections:true,
+    note:"", searchPlaceholder:"Поиск по вопросам 36–98…" },
+  "practical": { file:"practical.json", el:"#practicalContent",
+    title:"Практическая часть", prefix:"pr", withSections:false, noTab:true,
+    note:"", searchPlaceholder:"Поиск по практическим вопросам…" },
+};
+const GROUP_LABEL = { "theory-common":"Общая патология", "theory-private":"Частная патология", "practical":"Практика" };
+const theoryData = {};   // key -> массив вопросов
+
+function plainText(html){
+  const d = document.createElement("div");
+  d.innerHTML = html||"";
+  return (d.textContent||"").toLowerCase();
+}
+
+async function loadTheory(key){
+  const cfg = DATA_FILES[key];
+  const el = document.querySelector(cfg.el);
+  let items = null;
+  try{
+    if(SEC.mode === "secure"){
+      items = SEC.json[key];
+    }else{
+      const res = await fetch(cfg.file);
+      if(res.ok) items = await res.json();
+    }
+  }catch(_){}
+  if(!Array.isArray(items) || !items.length){
+    el.innerHTML = `<div class="placeholder">
+      <h2>📘 ${cfg.title}</h2>
+      <p>Не найден файл <b>${cfg.file}</b>. Положите его рядом с <b>index.html</b> и обновите страницу.
+      Формат файла описан в <b>README.md</b> (раздел о файлах теории).</p>
+    </div>`;
+    return;
+  }
+  theoryData[key] = items;
+  renderTheory(key);
+  buildExam();
+}
+
+function theoryItemHtml(cfg, it){
+  return `<details class="qa theory" data-key="${cfg.prefix}:${it.n}">
+    <summary><span class="qnum">${it.n}</span><span class="qtitle">${esc(it.title||"")}</span></summary>
+    <div class="ans html">${it.html||""}</div>
+  </details>`;
+}
+
+function renderTheory(key){
+  const cfg = DATA_FILES[key];
+  const el = document.querySelector(cfg.el);
+  const items = theoryData[key];
+  const sections = cfg.withSections ? uniqSorted(items.map(x=>x.section).filter(Boolean)) : [];
+  el.innerHTML = `
+    <div class="ttools">
+      <div class="searchbox">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input type="search" data-search placeholder="${esc(cfg.searchPlaceholder||"Поиск…")}" autocomplete="off">
+      </div>
+    </div>
+    ${cfg.note?`<div class="infocard">ℹ️ ${esc(cfg.note)}</div>`:""}
+    ${sections.length?`<div class="chips tchips">
+      <button class="chip active" data-sec="">Все разделы</button>
+      ${sections.map(s=>`<button class="chip" data-sec="${esc(s)}">${esc(s)}</button>`).join("")}
+    </div>`:""}
+    <div class="count-note" data-count></div>
+    <div class="tlist">${items.map(it=>theoryItemHtml(cfg,it)).join("")}</div>`;
+
+  const byKey = new Map(items.map(it=>[cfg.prefix+":"+it.n, it]));
+  const details = [...el.querySelectorAll("details.qa")];
+  const search = el.querySelector("[data-search]");
+  const countEl = el.querySelector("[data-count]");
+  const chips = [...el.querySelectorAll(".tchips .chip")];
+  let activeSec = null;
+
+  const apply = ()=>{
+    const q = norm(search.value);
+    let shown = 0;
+    details.forEach(d=>{
+      const it = byKey.get(d.dataset.key);
+      const okSec = !activeSec || it.section===activeSec;
+      const okQ = !q || norm(it.title).includes(q) || plainText(it.html).includes(q);
+      const vis = okSec && okQ;
+      d.style.display = vis ? "" : "none";
+      if(vis) shown++;
+    });
+    countEl.textContent = `Показано вопросов: ${shown} из ${items.length}`;
+  };
+  search.addEventListener("input",()=>apply());
+  chips.forEach(ch=>ch.addEventListener("click",()=>{
+    activeSec = ch.dataset.sec || null;
+    chips.forEach(x=>x.classList.toggle("active",x===ch));
+    apply();
+  }));
+  apply();
+}
+
+/* ---------- вкладка экзамена: чек-лист + тренажёр ---------- */
+function getDone(){ try{ return JSON.parse(localStorage.getItem("pa_done")||"{}"); }catch(_){ return {}; } }
+function setDone(obj){ try{ localStorage.setItem("pa_done",JSON.stringify(obj)); }catch(_){} }
+
+function buildExam(){
+  const el = document.querySelector("#examContent");
+  el.dataset.loaded = "1";
+  const keys = Object.keys(DATA_FILES).filter(k=>theoryData[k]);
+  if(!keys.length) return;
+
+  const groups = keys.map(k=>({ key:k, cfg:DATA_FILES[k], items:theoryData[k] }));
+  const total = groups.reduce((s,g)=>s+g.items.length,0);
+
+  el.innerHTML = `
+    <div class="exambar">
+      <div class="progresswrap">
+        <div class="pbar"><div id="pfill"></div></div>
+        <span class="count-note" id="ptext"></span>
+      </div>
+      <button class="btn-accent" id="randomBtn">🎲 Случайный вопрос</button>
+    </div>
+    <div class="randomcard" id="randomCard"></div>
+    <div class="count-note">Отметьте вопрос как выученный — прогресс сохранится в этом браузере.
+      Клик по названию вопроса открывает его полный ответ в соответствующей вкладке.</div>
+    ${groups.map(g=>`
+      <h3 class="chkgroup">${GROUP_LABEL[g.key]} — ${g.items.length} вопр.</h3>
+      <div class="chklist">${g.items.map(it=>`
+        <div class="chkrow" data-key="${g.cfg.prefix}:${it.n}"${g.cfg.noTab?"":` data-tab="${g.key}"`}>
+          <input type="checkbox">
+          <span class="qnum">${it.n}</span>
+          <span class="chk-title">${esc(it.title||"")}</span>
+        </div>`).join("")}
+      </div>`).join("")}`;
+
+  const done = getDone();
+  const rows = [...el.querySelectorAll(".chkrow")];
+  const pfill = el.querySelector("#pfill");
+  const ptext = el.querySelector("#ptext");
+
+  const update = ()=>{
+    let cnt = 0;
+    rows.forEach(r=>{
+      const isDone = !!done[r.dataset.key];
+      r.classList.toggle("done",isDone);
+      r.querySelector("input").checked = isDone;
+      if(isDone) cnt++;
+    });
+    const pct = total ? Math.round(cnt*100/total) : 0;
+    pfill.style.width = pct+"%";
+    ptext.textContent = `Выучено ${cnt} из ${total} (${pct}%)`;
+  };
+  rows.forEach(r=>{
+    r.addEventListener("change",e=>{
+      if(e.target.tagName==="INPUT"){
+        if(e.target.checked) done[r.dataset.key]=true; else delete done[r.dataset.key];
+        setDone(done); update();
+      }
+    });
+    r.addEventListener("click",e=>{
+      if(e.target.closest(".chk-title") && r.dataset.tab){ goTo(r.dataset.tab, r.dataset.key.split(":")[1]); return; }
+      if(e.target.tagName!=="INPUT"){
+        const cb = r.querySelector("input");
+        cb.checked = !cb.checked;
+        cb.dispatchEvent(new Event("change",{bubbles:true}));
+      }
+    });
+  });
+  update();
+
+  el.querySelector("#randomBtn").addEventListener("click",()=>{
+    const undone = rows.filter(r=>!done[r.dataset.key]);
+    const pool = undone.length ? undone : rows;
+    const r = pool[Math.floor(Math.random()*pool.length)];
+    const key = r.dataset.key, tab = r.dataset.tab;
+    const g = groups.find(x=>x.cfg.prefix===key.split(":")[0]);
+    const it = g && g.items.find(x=>String(x.n)===key.split(":")[1]);
+    const card = el.querySelector("#randomCard");
+    card.classList.add("show");
+    card.innerHTML = `<div class="rtitle">${undone.length?"Ещё не выучен:":"Вопрос:"} <span class="qnum">${key.split(":")[1]}</span>
+      ${esc(it?it.title:"")} <span style="color:var(--muted);font-weight:400">· ${GROUP_LABEL[g.key]}</span></div>
+      <button class="btn-accent" id="openAns">Открыть ответ</button>`;
+    el.querySelector("#openAns").addEventListener("click",()=>goTo(tab,key.split(":")[1]));
+  });
+}
+
+function goTo(tabKey, n){
+  switchTab(tabKey);
+  const cfg = DATA_FILES[tabKey];
+  if(!cfg) return;
+  requestAnimationFrame(()=>{
+    const d = document.querySelector(cfg.el+` details[data-key="${cfg.prefix}:${n}"]`);
+    if(d){
+      d.open = true;
+      d.scrollIntoView({behavior:"smooth",block:"start"});
+      d.classList.add("flash");
+      setTimeout(()=>d.classList.remove("flash"),1500);
+    }
+  });
+}
+
+/* ---------- вкладка «Методические пособия» ---------- */
+let guidesData = null;
+
+async function loadGuides(){
+  const el = document.querySelector("#guidesContent");
+  let d = null;
+  try{
+    if(SEC.mode === "secure"){
+      d = SEC.json["guides"];
+    }else{
+      const res = await fetch("method_guides.json");
+      if(res.ok) d = await res.json();
+    }
+  }catch(_){}
+  if(!d || !d.general || !d.private){
+    el.innerHTML = `<div class="placeholder">
+      <h2>📚 Методические пособия кафедры</h2>
+      <p>Не найден файл <b>method_guides.json</b>. Положите его рядом с
+      <b>index.html</b> и обновите страницу (формат — в README.md).</p>
+    </div>`;
+    return;
+  }
+  guidesData = d;
+  renderGuides();
+}
+
+function guideBlockHTML(key){
+  const g = guidesData[key];
+  return `
+  <section class="gblock" data-block="${key}">
+    <h2 class="gtitle">📖 ${esc(g.title)} — глав: ${g.chapters.length}</h2>
+    <div class="chips tchips" data-chips>
+      <button class="chip active" data-ch="">Все главы</button>
+      ${g.chapters.map(c=>`<button class="chip" data-ch="${c.n}" title="${esc(c.title)}">Гл. ${c.n}</button>`).join("")}
+    </div>
+    <div class="tlist">
+      ${g.chapters.map(c=>`
+      <details class="qa theory" data-n="${c.n}">
+        <summary><span class="qnum">${c.n}</span><span class="qtitle">${esc(c.title)}</span>
+          <span class="gpages">стр. ${esc(c.pages)}</span></summary>
+        <div class="ans html">${c.html}</div>
+      </details>`).join("")}
+    </div>
+  </section>`;
+}
+
+function renderGuides(){
+  const el = document.querySelector("#guidesContent");
+  el.innerHTML = `
+    <div class="ttools">
+      <div class="searchbox">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input type="search" data-gsearch placeholder="Поиск по тексту методичек…" autocomplete="off">
+      </div>
+    </div>
+    <div class="count-note" data-gcount></div>
+    ${guideBlockHTML("general")}
+    ${guideBlockHTML("private")}`;
+
+  const search = el.querySelector("[data-gsearch]");
+  const countEl = el.querySelector("[data-gcount]");
+  const blocks = [...el.querySelectorAll(".gblock")];
+  const sel = { general:null, private:null };
+
+  const upd = ()=>{
+    const q = norm(search.value);
+    let shown = 0, total = 0;
+    blocks.forEach(b=>{
+      const key = b.dataset.block, g = guidesData[key];
+      b.querySelectorAll("details").forEach(d=>{
+        const c = g.chapters.find(x=>x.n===Number(d.dataset.n));
+        total++;
+        const okCh = !sel[key] || String(c.n)===sel[key];
+        const okQ = !q || norm(c.title).includes(q) || plainText(c.html).includes(q);
+        const ok = okCh && okQ;
+        d.style.display = ok ? "" : "none";
+        if(ok) shown++;
+      });
+    });
+    countEl.textContent = `Показано глав: ${shown} из ${total}`;
+  };
+  search.addEventListener("input", upd);
+  blocks.forEach(b=>{
+    const key = b.dataset.block;
+    b.querySelectorAll("[data-chips] .chip").forEach(ch=>{
+      ch.addEventListener("click",()=>{
+        b.querySelectorAll("[data-chips] .chip").forEach(x=>x.classList.toggle("active",x===ch));
+        sel[key] = ch.dataset.ch || null;
+        upd();
+      });
+    });
+  });
+  upd();
+}
+
+/* переключение вкладок (с поддержкой кнопки «назад» через #hash) */
+function switchTab(name){
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));
+  document.querySelectorAll(".tab-panel").forEach(p=>p.classList.toggle("active",p.id==="tab-"+name));
+  if(location.hash !== "#"+name) history.replaceState(null,"","#"+name);
+}
+document.querySelectorAll("#tabs button").forEach(b=>{
+  b.addEventListener("click",()=>switchTab(b.dataset.tab));
+});
+window.addEventListener("hashchange",()=>{
+  const name = location.hash.replace("#","");
+  if(document.getElementById("tab-"+name)) switchTab(name);
+});
+
+/* старт: определяем режим (защищённый/открытый) и запускаемся */
+boot();
+</script>
+</body>
+</html>
