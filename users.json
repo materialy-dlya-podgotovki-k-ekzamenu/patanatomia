@@ -4,9 +4,9 @@
  "users": [
   {
    "login": "admin",
-   "salt": "NSNsAreTstIVTqUtq3iGSw==",
-   "iv": "muSBaH/DRBiTpQuT",
-   "wrap": "ADqcqOWEgXhVaP2tNS/qiey8HoCtL1YFhcIrNH/o6A3M5F02XLZhs1qyim+l3CVM"
+   "salt": "rQ4PVqoH3GFYnEXQq2IZTA==",
+   "iv": "nBFppiAFisywzYYC",
+   "wrap": "fL6X++0x951ZEWgu45B4C5UfBoOeoCuYgAQwIFoyPJqvnF9Q8mXGmEcwk02Ce8wT"
   },
   {
    "login": "antoshko-24m-01",
