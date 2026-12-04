@@ -133,7 +133,39 @@ main{max-width:1200px;margin:0 auto;padding:20px 16px 60px}
 .gnav:hover{background:#fff}
 .gnav.prev{left:10px}.gnav.next{right:10px}
 .gcount{position:absolute;bottom:10px;right:12px;background:rgba(15,23,42,.72);color:#fff;font-size:.75rem;
-  padding:3px 10px;border-radius:999px}
+  padding:3px 10px;border-radius:999px;pointer-events:none}
+.gkind{position:absolute;top:10px;left:12px;background:rgba(15,23,42,.76);color:#fff;font-size:.74rem;
+  font-weight:600;padding:4px 10px;border-radius:999px;backdrop-filter:blur(4px);pointer-events:none;z-index:3}
+.gkind.slide{background:rgba(124,58,237,.86)}
+.gzoom{position:absolute;bottom:10px;left:12px;display:flex;gap:4px;z-index:3}
+.gzoom button{appearance:none;border:none;background:rgba(255,255,255,.86);color:#0f172a;font:inherit;
+  font-size:.76rem;font-weight:700;height:28px;min-width:28px;padding:0 7px;border-radius:8px;cursor:pointer;transition:.15s}
+.gzoom button:hover{background:#fff}
+.gload{position:absolute;top:10px;right:12px;background:rgba(15,118,110,.9);color:#fff;font-size:.72rem;
+  font-weight:600;padding:3px 9px;border-radius:999px;display:none;z-index:3}
+.gload.show{display:inline-block}
+.gtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.gtabs:empty{display:none;margin:0}
+.gtab{appearance:none;border:1.5px solid var(--border);background:var(--card);border-radius:999px;
+  padding:5px 12px;font:inherit;font-size:.79rem;font-weight:600;color:var(--ink);cursor:pointer;transition:.15s}
+.gtab:hover{border-color:var(--accent)}
+.gtab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.gmain{user-select:none;touch-action:none}
+.gmain.zoomed{cursor:grab}
+.gmain.zoomed.dragging{cursor:grabbing}
+.gmain img{transform-origin:center center;will-change:transform}
+.viewseg{display:inline-flex;background:var(--card);border:1.5px solid var(--border);border-radius:12px;overflow:hidden}
+.viewseg button{appearance:none;border:none;background:transparent;font:inherit;font-size:.86rem;font-weight:600;
+  padding:8px 13px;cursor:pointer;color:var(--muted);transition:.15s;white-space:nowrap}
+.viewseg button.active{background:var(--accent);color:#fff}
+.thumb .kind-tag{position:absolute;bottom:8px;left:8px;background:rgba(124,58,237,.82);color:#fff;font-size:.69rem;
+  font-weight:700;padding:2px 8px;border-radius:999px;backdrop-filter:blur(3px)}
+.chk-peek{margin-left:auto;appearance:none;border:1px solid var(--border);background:#f8fafc;color:var(--accent-dark);
+  font:inherit;font-size:.75rem;font-weight:600;padding:2px 9px;border-radius:999px;cursor:pointer;flex:0 0 auto}
+.chk-peek:hover{border-color:var(--accent);background:var(--accent-soft)}
+.chk-desc{display:none;padding:8px 14px 12px 41px;background:#f8fafc;border-bottom:1px solid var(--border);
+  font-size:.86rem;color:#334155;line-height:1.5}
+.chk-desc.open{display:block}
 .gthumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:4px}
 .gthumbs img{height:56px;border-radius:8px;cursor:pointer;opacity:.65;border:2px solid transparent;flex:0 0 auto;transition:.15s}
 .gthumbs img:hover{opacity:1}
@@ -297,6 +329,10 @@ details.flash{animation:flashbg 1.4s ease}
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
       <input id="search" type="search" placeholder="Поиск: название, описание, окраска…" autocomplete="off">
     </div>
+    <div class="viewseg" id="viewSeg" title="Что показывать на обложках карточек: вид под микроскопом или предметное стекло «на глаз»">
+      <button type="button" data-view="micro" class="active">🔬 Микроскоп</button>
+      <button type="button" data-view="slide">🪟 По стеклу</button>
+    </div>
     <div class="selfcheck" id="selfcheck" role="switch" aria-checked="false" tabindex="0"
          title="Размывает названия препаратов — попробуйте вспомнить диагноз и кликните, чтобы проверить себя">
       <div class="switch"></div>
@@ -304,7 +340,7 @@ details.flash{animation:flashbg 1.4s ease}
     </div>
   </div>
   <div class="hint-selfcheck" id="hintSelfcheck">
-    👁 Названия размыты. Вспомните диагноз по описанию и фото, затем кликните по названию, чтобы проверить себя.
+    👁 Названия размыты. Вспомните диагноз по стеклу или микрокартине, затем кликните по названию, чтобы проверить себя.
   </div>
 
   <div class="filters">
@@ -406,10 +442,18 @@ details.flash{animation:flashbg 1.4s ease}
     </div>
     <div class="mbody">
       <div class="gallery">
-        <div class="gmain">
-          <img id="gImg" src="" alt="Фото микропрепарата">
+        <div class="gtabs" id="gTabs"></div>
+        <div class="gmain" id="gMain">
+          <div class="gkind" id="gKind"></div>
+          <div class="gload" id="gLoad">Загружаю HD…</div>
+          <img id="gImg" src="" alt="Фото микропрепарата" draggable="false">
           <button class="gnav prev" id="gPrev" title="Предыдущее фото">‹</button>
           <button class="gnav next" id="gNext" title="Следующее фото">›</button>
+          <div class="gzoom" id="gZoomBar">
+            <button type="button" id="zOut" title="Уменьшить">–</button>
+            <button type="button" id="zReset" title="Сбросить масштаб">1×</button>
+            <button type="button" id="zIn" title="Увеличить (колёсико мыши)">+</button>
+          </div>
           <div class="gcount" id="gCount"></div>
         </div>
         <div class="gthumbs" id="gThumbs"></div>
@@ -433,17 +477,25 @@ const state = {
   all: [],                 // все препараты
   q: "",                   // поисковый запрос
   course: "all",           // all | общая | частная
+  viewMode: "micro",       // micro | slide (обложки карточек)
   topic: null,             // выбранная тема или null
   section: null,           // выбранный орган/система или null
   selfcheck: false,        // режим самопроверки
   revealed: new Set(),     // id препаратов, открытых в самопроверке
   // модальное окно
-  mPrep: null, mImgs: [], mIdx: 0,
+  mPrep: null, mImgs: [], mIdx: 0, mFilter: "all",
 };
 
-/* ---------------- защита: вход по логину/паролю ---------------- */
-const SEC = { mode:"plain", key:null, imgBlob:null, imgHeader:null, urls:{},
-              login:null, json:{} };
+/* ---------------- защита: вход по логину/паролю (v1 + v2 lazy packs) ---------------- */
+const SEC = {
+  mode:"plain", v2:false, key:null,
+  // legacy v1 (secure/images.enc)
+  imgBlob:null, imgHeader:null, urls:{},
+  // chunked v2 (secure/manifest.enc + secure/thumbs.enc + secure/packs/*.enc)
+  manifest:null, thumbBlob:null, thumbHeader:null, thumbSkip:0,
+  thumbUrls:{}, fullUrls:{}, packBlobs:{}, packPromises:{},
+  login:null, json:{}
+};
 
 const b64buf = b => Uint8Array.from(atob(b), c => c.charCodeAt(0));
 const bufb64 = b => btoa(String.fromCharCode(...new Uint8Array(b)));
@@ -460,21 +512,76 @@ async function importAES(rawBuf){
 }
 async function decFile(path, key){
   const r = await fetch(path);
-  if(!r.ok) throw new Error("fetch "+path);
+  if(!r.ok) throw new Error("fetch "+path+":"+r.status);
   const buf = new Uint8Array(await r.arrayBuffer());
   const iv = buf.slice(4, 16);              // MAGIC(4) + IV(12) + данные
   return crypto.subtle.decrypt({name:"AES-GCM", iv}, key, buf.slice(16));
 }
+function parseBundle(ab){
+  const dv = new DataView(ab, 0, 8);
+  const hl = dv.getUint32(0) * 4294967296 + dv.getUint32(4);
+  const header = JSON.parse(new TextDecoder().decode(new Uint8Array(ab, 8, hl)));
+  return { header, skip: 8 + hl, blob: new Blob([ab]) };
+}
+
+function imgKey(name){ return (name || "").split("/").pop(); }
+
+function thumbSrc(name){
+  if(!name) return "";
+  if(SEC.mode !== "secure") return name;
+  const k = imgKey(name);
+  if(SEC.v2){
+    if(SEC.thumbUrls[k]) return SEC.thumbUrls[k];
+    if(SEC.thumbBlob && SEC.thumbHeader && SEC.thumbHeader[k]){
+      const [o, l, mime] = SEC.thumbHeader[k];
+      SEC.thumbUrls[k] = URL.createObjectURL(
+        SEC.thumbBlob.slice(SEC.thumbSkip + o, SEC.thumbSkip + o + l, mime));
+      return SEC.thumbUrls[k];
+    }
+    return SEC.fullUrls[k] || "";
+  }
+  return imgSrc(name);
+}
 
 function imgSrc(name){
-  if(SEC.mode !== "secure" || !name) return name || "";
-  const k = name.split("/").pop();          // в карте архива — имя без папки
-  if(!SEC.urls[k] && SEC.imgBlob && SEC.imgHeader[k]){
+  if(!name) return "";
+  if(SEC.mode !== "secure") return name;
+  const k = imgKey(name);
+  if(SEC.v2){
+    return SEC.fullUrls[k] || thumbSrc(name);
+  }
+  if(!SEC.urls[k] && SEC.imgBlob && SEC.imgHeader && SEC.imgHeader[k]){
     const [o, l, mime] = SEC.imgHeader[k];
     SEC.urls[k] = URL.createObjectURL(
       SEC.imgBlob.slice(SEC.imgSkip + o, SEC.imgSkip + o + l, mime));
   }
   return SEC.urls[k] || "";
+}
+
+async function ensurePacksFor(names){
+  if(SEC.mode !== "secure" || !SEC.v2 || !SEC.manifest) return false;
+  const f2p = SEC.manifest.file_to_pack || {};
+  const needed = [...new Set((names||[]).map(imgKey).map(k=>f2p[k]).filter(Boolean))]
+    .filter(pid => !SEC.packBlobs[pid]);
+  if(!needed.length) return false;
+  await Promise.all(needed.map(pid => {
+    if(!SEC.packPromises[pid]){
+      SEC.packPromises[pid] = decFile(`secure/packs/${pid}.enc`, SEC.key).then(ab => {
+        const b = parseBundle(ab);
+        SEC.packBlobs[pid] = b;
+        for(const [fn, [o, l, mime]] of Object.entries(b.header)){
+          if(!SEC.fullUrls[fn]){
+            SEC.fullUrls[fn] = URL.createObjectURL(b.blob.slice(b.skip + o, b.skip + o + l, mime));
+          }
+        }
+      }).catch(err => {
+        delete SEC.packPromises[pid];
+        console.warn("Pack load error:", pid, err);
+      });
+    }
+    return SEC.packPromises[pid];
+  }));
+  return true;
 }
 
 async function tryLogin(login, pw){
@@ -511,13 +618,23 @@ async function unlockAll(statusEl){
   st("Расшифровываю методички…");
   SEC.json["guides"] =
     JSON.parse(new TextDecoder().decode(await decFile("secure/method_guides.enc", SEC.key)));
-  st("Расшифровываю фотографии…");
-  const ib = await decFile("secure/images.enc", SEC.key);
-  const dv = new DataView(ib, 0, 8);
-  const hl = dv.getUint32(0) * 4294967296 + dv.getUint32(4);   // 64-bit длина
-  SEC.imgHeader = JSON.parse(new TextDecoder().decode(new Uint8Array(ib, 8, hl)));
-  SEC.imgSkip = 8 + hl;                    // данные фото начинаются после заголовка
-  SEC.imgBlob = new Blob([ib]);
+  st("Подготавливаю галерею…");
+  // Сначала пробуем новый быстрый формат v2 (manifest.enc + thumbs.enc), иначе legacy v1 (images.enc)
+  try{
+    const mb = await decFile("secure/manifest.enc", SEC.key);
+    SEC.manifest = JSON.parse(new TextDecoder().decode(mb));
+    const tb = parseBundle(await decFile("secure/thumbs.enc", SEC.key));
+    SEC.thumbHeader = tb.header;
+    SEC.thumbSkip = tb.skip;
+    SEC.thumbBlob = tb.blob;
+    SEC.v2 = true;
+  }catch(_){
+    SEC.v2 = false;
+    const ib = parseBundle(await decFile("secure/images.enc", SEC.key));
+    SEC.imgHeader = ib.header;
+    SEC.imgSkip = ib.skip;
+    SEC.imgBlob = ib.blob;
+  }
 }
 
 function showLogin(msg){
@@ -779,15 +896,36 @@ function filtered(){
 function norm(s){ return (s||"").toLowerCase().replace(/ё/g,"е").replace(/\s+/g," ").trim(); }
 function esc(s){ return (s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 
+function isSlidePath(s){
+  return /(?:^|[\/_-])(slide|steklo)(?:[._-]|$)/i.test(s||"");
+}
+function prepMedia(p){
+  const explicitSlides = Array.isArray(p.slides) ? p.slides : [];
+  const rawImgs = Array.isArray(p.images) ? p.images : [];
+  const slides = [...explicitSlides, ...rawImgs.filter(x => !explicitSlides.includes(x) && isSlidePath(x))];
+  const micro = rawImgs.filter(x => !slides.includes(x));
+  const all = [
+    ...slides.map(src => ({src, kind:"slide"})),
+    ...micro.map(src => ({src, kind:"micro"})),
+  ];
+  return { slides, micro, all };
+}
+
 /* ---------------- сетка карточек ---------------- */
 function renderGrid(){
   const list = filtered();
+  const slidesCount = state.all.filter(p => prepMedia(p).slides.length > 0).length;
   $("#results").textContent = list.length
-    ? `Найдено препаратов: ${list.length} из ${state.all.length}`
+    ? `Найдено препаратов: ${list.length} из ${state.all.length}` +
+      (state.viewMode==="slide" ? ` · со снимками стёкол: ${slidesCount}` : "")
     : "";
   $("#empty").style.display = list.length ? "none" : "block";
   $("#grid").innerHTML = list.map(p=>{
-    const img = (p.images && p.images[0]) ? imgSrc(p.images[0]) : "";
+    const m = prepMedia(p);
+    const wantSlide = state.viewMode === "slide";
+    const chosenPath = wantSlide ? (m.slides[0] || m.micro[0] || "") : (m.micro[0] || m.slides[0] || "");
+    const showingSlide = wantSlide ? !!m.slides[0] : (!m.micro[0] && !!m.slides[0]);
+    const img = chosenPath ? thumbSrc(chosenPath) : "";
     const revealed = state.revealed.has(p.id);
     const hide = state.selfcheck && !revealed;
     const badges = [
@@ -796,13 +934,20 @@ function renderGrid(){
       p.staining?`<span class="badge stain">${esc(p.staining)}</span>`:"",
     ].join("");
     const snippet = esc((p.micro||p.macro||p.causes||"").slice(0,160));
+    const countLabel = m.slides.length
+      ? `🔬 ${m.micro.length} · 🪟 ${m.slides.length}`
+      : (m.micro.length > 1 ? `📷 ${m.micro.length}` : "");
+    const kindTag = showingSlide
+      ? `<span class="kind-tag">🪟 стекло</span>`
+      : (wantSlide && !m.slides.length ? `<span class="kind-tag" style="background:rgba(100,116,139,.82)">нет фото стекла</span>` : "");
     return `
     <article class="card" data-id="${p.id}">
       <div class="thumb">
         ${img?`<img loading="lazy" src="${esc(img)}" alt="${esc(p.name)}">`
              :`<div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:40px">🔬</div>`}
         <span class="num">${String(p.id).padStart(2,"0")}</span>
-        ${(p.images&&p.images.length>1)?`<span class="photos">📷 ${p.images.length}</span>`:""}
+        ${kindTag}
+        ${countLabel?`<span class="photos">${countLabel}</span>`:""}
       </div>
       <div class="cbody">
         <div class="badges">${badges}</div>
@@ -830,13 +975,92 @@ function renderGrid(){
   });
 }
 
+/* ---------------- зум и панорамирование в модальном окне ---------------- */
+const zoom = { scale:1, x:0, y:0, dragging:false, sx:0, sy:0 };
+function applyZoom(){
+  const img = $("#gImg"), box = $("#gMain");
+  if(zoom.scale <= 1.01){ zoom.scale = 1; zoom.x = 0; zoom.y = 0; }
+  img.style.transform = `translate(${zoom.x}px, ${zoom.y}px) scale(${zoom.scale})`;
+  box.classList.toggle("zoomed", zoom.scale > 1);
+  $("#zReset").textContent = zoom.scale > 1 ? `${zoom.scale.toFixed(1)}×` : "1×";
+}
+function resetZoom(){ zoom.scale = 1; zoom.x = 0; zoom.y = 0; applyZoom(); }
+function stepZoom(delta){
+  zoom.scale = Math.min(5, Math.max(1, +(zoom.scale + delta).toFixed(2)));
+  applyZoom();
+}
+$("#zIn").addEventListener("click", e => { e.stopPropagation(); stepZoom(0.6); });
+$("#zOut").addEventListener("click", e => { e.stopPropagation(); stepZoom(-0.6); });
+$("#zReset").addEventListener("click", e => { e.stopPropagation(); resetZoom(); });
+$("#gMain").addEventListener("wheel", e => {
+  if(!state.mImgs.length) return;
+  e.preventDefault();
+  stepZoom(e.deltaY < 0 ? 0.35 : -0.35);
+}, {passive:false});
+$("#gMain").addEventListener("pointerdown", e => {
+  if(zoom.scale <= 1 || e.target.closest("button")) return;
+  zoom.dragging = true;
+  zoom.sx = e.clientX - zoom.x;
+  zoom.sy = e.clientY - zoom.y;
+  $("#gMain").classList.add("dragging");
+  $("#gMain").setPointerCapture(e.pointerId);
+});
+$("#gMain").addEventListener("pointermove", e => {
+  if(!zoom.dragging) return;
+  zoom.x = e.clientX - zoom.sx;
+  zoom.y = e.clientY - zoom.sy;
+  applyZoom();
+});
+$("#gMain").addEventListener("pointerup", () => {
+  zoom.dragging = false;
+  $("#gMain").classList.remove("dragging");
+});
+$("#gImg").addEventListener("dblclick", () => {
+  if(zoom.scale > 1) resetZoom(); else stepZoom(1.2);
+});
+
 /* ---------------- модальное окно ---------------- */
-function openModal(id){
+function rebuildModalImgs(){
+  if(!state.mPrep) return;
+  const m = prepMedia(state.mPrep);
+  if(state.mFilter === "slide" && m.slides.length){
+    state.mImgs = m.slides.map(src => ({src, kind:"slide"}));
+  }else if(state.mFilter === "micro" && m.micro.length){
+    state.mImgs = m.micro.map(src => ({src, kind:"micro"}));
+  }else{
+    // Если на главной включён режим «По стеклу», сначала показываем стёкла, иначе микроскоп
+    state.mImgs = state.viewMode === "slide"
+      ? [...m.slides.map(src=>({src,kind:"slide"})), ...m.micro.map(src=>({src,kind:"micro"}))]
+      : [...m.micro.map(src=>({src,kind:"micro"})), ...m.slides.map(src=>({src,kind:"slide"}))];
+  }
+  state.mIdx = 0;
+
+  const tabsEl = $("#gTabs");
+  if(m.slides.length && m.micro.length){
+    tabsEl.innerHTML = [
+      `<button type="button" class="gtab ${state.mFilter==="all"?"active":""}" data-f="all">Все (${m.all.length})</button>`,
+      `<button type="button" class="gtab ${state.mFilter==="slide"?"active":""}" data-f="slide">🪟 Предметное стекло (${m.slides.length})</button>`,
+      `<button type="button" class="gtab ${state.mFilter==="micro"?"active":""}" data-f="micro">🔬 Под микроскопом (${m.micro.length})</button>`,
+    ].join("");
+    tabsEl.querySelectorAll(".gtab").forEach(b=>{
+      b.addEventListener("click",()=>{
+        state.mFilter = b.dataset.f;
+        rebuildModalImgs();
+        updateGallery();
+      });
+    });
+  }else{
+    tabsEl.innerHTML = "";
+  }
+}
+
+async function openModal(id){
   const p = state.all.find(x=>x.id===id);
   if(!p) return;
   state.mPrep = p;
-  state.mImgs = p.images||[];
-  state.mIdx = 0;
+  const m = prepMedia(p);
+  state.mFilter = (state.viewMode === "slide" && m.slides.length) ? "slide" : "all";
+  rebuildModalImgs();
 
   const hidden = state.selfcheck && !state.revealed.has(p.id);
   const nameHtml = hidden
@@ -875,24 +1099,45 @@ function openModal(id){
   updateGallery();
   $("#overlay").classList.add("open");
   document.body.style.overflow = "hidden";
+
+  // Подгружаем пакет высокого разрешения (v2 lazy decrypt), если он ещё не в кэше
+  const allPaths = m.all.map(x => x.src);
+  if(SEC.mode === "secure" && SEC.v2 && allPaths.length){
+    $("#gLoad").classList.add("show");
+    const loadedNew = await ensurePacksFor(allPaths);
+    $("#gLoad").classList.remove("show");
+    if(loadedNew && state.mPrep && state.mPrep.id === id){
+      updateGallery(true);
+    }
+  }
 }
 
-function updateGallery(){
+function updateGallery(keepZoom){
+  if(!keepZoom) resetZoom();
   const imgs = state.mImgs;
   if(!imgs.length){
     $("#gImg").removeAttribute("src");
     $("#gImg").alt = "Нет фото";
     $("#gCount").textContent = "нет фото";
+    $("#gKind").style.display = "none";
+    $("#gZoomBar").style.display = "none";
     $("#gThumbs").innerHTML = "";
     $("#gPrev").style.display = $("#gNext").style.display = "none";
     return;
   }
+  const cur = imgs[state.mIdx];
+  $("#gZoomBar").style.display = "";
   $("#gPrev").style.display = $("#gNext").style.display = imgs.length>1 ? "" : "none";
-  $("#gImg").src = imgSrc(imgs[state.mIdx]);
+  $("#gImg").src = imgSrc(cur.src);
   $("#gImg").alt = `${state.mPrep.name} — фото ${state.mIdx+1}`;
   $("#gCount").textContent = `${state.mIdx+1} / ${imgs.length}`;
-  $("#gThumbs").innerHTML = imgs.map((src,i)=>
-    `<img src="${esc(imgSrc(src))}" data-i="${i}" class="${i===state.mIdx?"cur":""}" alt="миниатюра ${i+1}">`).join("");
+  const kindEl = $("#gKind");
+  kindEl.style.display = "";
+  kindEl.className = "gkind" + (cur.kind === "slide" ? " slide" : "");
+  kindEl.textContent = cur.kind === "slide" ? "🪟 Предметное стекло" : "🔬 Под микроскопом";
+
+  $("#gThumbs").innerHTML = imgs.map((item,i)=>
+    `<img src="${esc(thumbSrc(item.src))}" data-i="${i}" class="${i===state.mIdx?"cur":""}" title="${item.kind==="slide"?"Предметное стекло":"Под микроскопом"}" alt="миниатюра ${i+1}">`).join("");
   $("#gThumbs").querySelectorAll("img").forEach(t=>{
     t.addEventListener("click",()=>{ state.mIdx = Number(t.dataset.i); updateGallery(); });
   });
@@ -902,6 +1147,7 @@ function closeModal(){
   $("#overlay").classList.remove("open");
   document.body.style.overflow = "";
   state.mPrep = null;
+  resetZoom();
 }
 $("#mClose").addEventListener("click",closeModal);
 $("#overlay").addEventListener("click",e=>{ if(e.target===$("#overlay")) closeModal(); });
@@ -945,6 +1191,22 @@ $("#courseSeg").querySelectorAll("button").forEach(b=>{
     renderGrid();
   });
 });
+$("#viewSeg").querySelectorAll("button").forEach(b=>{
+  b.addEventListener("click",()=>{
+    $("#viewSeg").querySelectorAll("button").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");
+    state.viewMode = b.dataset.view;
+    try{ localStorage.setItem("pa_viewmode", state.viewMode); }catch(_){}
+    renderGrid();
+  });
+});
+try{
+  const savedVm = localStorage.getItem("pa_viewmode");
+  if(savedVm === "slide" || savedVm === "micro"){
+    state.viewMode = savedVm;
+    $("#viewSeg").querySelectorAll("button").forEach(x=>x.classList.toggle("active", x.dataset.view===savedVm));
+  }
+}catch(_){}
 
 /* ---------------- вкладки: теория, практика, экзамен ---------------- */
 const DATA_FILES = {
@@ -969,7 +1231,7 @@ function plainText(html){
 
 async function loadTheory(key){
   const cfg = DATA_FILES[key];
-  const el = document.querySelector(cfg.el);
+  const el = cfg.el ? document.querySelector(cfg.el) : null;
   let items = null;
   try{
     if(SEC.mode === "secure"){
@@ -980,7 +1242,7 @@ async function loadTheory(key){
     }
   }catch(_){}
   if(!Array.isArray(items) || !items.length){
-    el.innerHTML = `<div class="placeholder">
+    if(el) el.innerHTML = `<div class="placeholder">
       <h2>📘 ${cfg.title}</h2>
       <p>Не найден файл <b>${cfg.file}</b>. Положите его рядом с <b>index.html</b> и обновите страницу.
       Формат файла описан в <b>README.md</b> (раздел о файлах теории).</p>
@@ -988,7 +1250,7 @@ async function loadTheory(key){
     return;
   }
   theoryData[key] = items;
-  renderTheory(key);
+  if(el && !cfg.noTab) renderTheory(key);
   buildExam();
 }
 
@@ -1079,7 +1341,9 @@ function buildExam(){
           <input type="checkbox">
           <span class="qnum">${it.n}</span>
           <span class="chk-title">${esc(it.title||"")}</span>
-        </div>`).join("")}
+          ${(g.cfg.noTab && it.html)?`<button type="button" class="chk-peek" data-peek="${g.cfg.prefix}:${it.n}">описание</button>`:""}
+        </div>
+        ${(g.cfg.noTab && it.html)?`<div class="chk-desc ans html" data-desc="${g.cfg.prefix}:${it.n}">${it.html}</div>`:""}`).join("")}
       </div>`).join("")}`;
 
   const done = getDone();
@@ -1107,7 +1371,26 @@ function buildExam(){
       }
     });
     r.addEventListener("click",e=>{
-      if(e.target.closest(".chk-title") && r.dataset.tab){ goTo(r.dataset.tab, r.dataset.key.split(":")[1]); return; }
+      const peekBtn = e.target.closest(".chk-peek");
+      if(peekBtn){
+        e.stopPropagation();
+        const desc = el.querySelector(`.chk-desc[data-desc="${peekBtn.dataset.peek}"]`);
+        if(desc){
+          const open = desc.classList.toggle("open");
+          peekBtn.textContent = open ? "скрыть" : "описание";
+        }
+        return;
+      }
+      if(e.target.closest(".chk-title")){
+        if(r.dataset.tab){ goTo(r.dataset.tab, r.dataset.key.split(":")[1]); return; }
+        const desc = el.querySelector(`.chk-desc[data-desc="${r.dataset.key}"]`);
+        if(desc){
+          const open = desc.classList.toggle("open");
+          const pb = r.querySelector(".chk-peek");
+          if(pb) pb.textContent = open ? "скрыть" : "описание";
+          return;
+        }
+      }
       if(e.target.tagName!=="INPUT"){
         const cb = r.querySelector("input");
         cb.checked = !cb.checked;
@@ -1128,8 +1411,16 @@ function buildExam(){
     card.classList.add("show");
     card.innerHTML = `<div class="rtitle">${undone.length?"Ещё не выучен:":"Вопрос:"} <span class="qnum">${key.split(":")[1]}</span>
       ${esc(it?it.title:"")} <span style="color:var(--muted);font-weight:400">· ${GROUP_LABEL[g.key]}</span></div>
-      <button class="btn-accent" id="openAns">Открыть ответ</button>`;
-    el.querySelector("#openAns").addEventListener("click",()=>goTo(tab,key.split(":")[1]));
+      <button class="btn-accent" id="openAns">Открыть ответ</button>
+      <div class="ans html" id="randomAnsInline" style="display:none;margin-top:10px;background:#fff;padding:12px 14px;border-radius:10px"></div>`;
+    el.querySelector("#openAns").addEventListener("click",()=>{
+      if(tab){ goTo(tab,key.split(":")[1]); }
+      else if(it && it.html){
+        const box = el.querySelector("#randomAnsInline");
+        box.innerHTML = it.html;
+        box.style.display = "block";
+      }
+    });
   });
 }
 
