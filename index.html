@@ -266,8 +266,10 @@ details.flash{animation:flashbg 1.4s ease}
   background:var(--accent);border:none;border-radius:10px;cursor:pointer;margin-top:4px}
 .logincard button:hover{background:var(--accent-dark)}
 .logincard button:disabled{opacity:.6;cursor:default}
-.lerr{color:var(--danger);font-size:.82rem;min-height:1.2em;margin-top:10px}
+.lerr{color:var(--danger);font-size:.82rem;min-height:1.2em;margin-top:10px;line-height:1.4}
 .lstatus{font-size:.82rem;color:var(--accent-dark);margin-top:4px}
+.thumb img.img-ph{background:linear-gradient(110deg,#e2e8f0 25%,#f1f5f9 45%,#e2e8f0 65%);background-size:200% 100%;animation:shimmer 1.2s linear infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
 #userbox{position:absolute;top:12px;right:14px;font-size:.78rem;color:#e0f2f1;display:none;
   white-space:nowrap;text-align:right;z-index:5}
 #userbox span[id]{cursor:pointer;text-decoration:underline;opacity:.9;padding:4px 5px}
@@ -404,6 +406,7 @@ details.flash{animation:flashbg 1.4s ease}
     </form>
     <div class="lerr" id="loginErr"></div>
     <div class="lstatus" id="loginStatus"></div>
+    <button type="button" id="loginRetry" style="display:none;background:#475569;margin-top:10px">🔄 Повторить подключение</button>
   </div>
 </div>
 
@@ -486,19 +489,196 @@ const state = {
   mPrep: null, mImgs: [], mIdx: 0, mFilter: "all",
 };
 
-/* ---------------- защита: вход по логину/паролю (v1 + v2 lazy packs) ---------------- */
+/* ---------------- защита: вход по логину/паролю (v3 Turbo + v2/v1 совместимость) ---------------- */
+const EMPTY_GIF = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 const SEC = {
-  mode:"plain", v2:false, key:null,
+  mode:"plain", v2:false, v3:false, ver:"", key:null, usersConf:null,
   // legacy v1 (secure/images.enc)
   imgBlob:null, imgHeader:null, urls:{},
-  // chunked v2 (secure/manifest.enc + secure/thumbs.enc + secure/packs/*.enc)
+  // v2/v3 (secure/manifest.enc + covers_*.enc / thumbs.enc + secure/packs/*.enc)
   manifest:null, thumbBlob:null, thumbHeader:null, thumbSkip:0,
-  thumbUrls:{}, fullUrls:{}, packBlobs:{}, packPromises:{},
+  coverPromises:{}, thumbUrls:{}, fullUrls:{}, packBlobs:{}, packPromises:{},
+  jsonPromises:{}, tabReady:{},
   login:null, json:{}
 };
 
 const b64buf = b => Uint8Array.from(atob(b), c => c.charCodeAt(0));
 const bufb64 = b => btoa(String.fromCharCode(...new Uint8Array(b)));
+
+/* Компактная распаковка GZIP (нативный DecompressionStream + чистый JS-фоллбэк для старых iOS) */
+function inflateRawJS(src){
+  let pos = 0, bitBuf = 0, bitCnt = 0;
+  let out = new Uint8Array(Math.max(src.length * 4, 4096)), outLen = 0;
+  const ensure = n => {
+    if(outLen + n > out.length){
+      const next = new Uint8Array(Math.max(out.length * 2, outLen + n));
+      next.set(out.subarray(0, outLen));
+      out = next;
+    }
+  };
+  const bits = n => {
+    while(bitCnt < n){ bitBuf |= (src[pos++] || 0) << bitCnt; bitCnt += 8; }
+    const v = bitBuf & ((1 << n) - 1);
+    bitBuf >>>= n; bitCnt -= n;
+    return v;
+  };
+  const buildTree = lengths => {
+    const counts = new Int32Array(16), nextCode = new Int32Array(16);
+    let maxBits = 0;
+    for(let i = 0; i < lengths.length; i++) if(lengths[i]){ counts[lengths[i]]++; if(lengths[i] > maxBits) maxBits = lengths[i]; }
+    if(!maxBits) return { table:new Int32Array(2), maxBits:1 };
+    let code = 0;
+    for(let b = 1; b <= 15; b++){ code = (code + counts[b - 1]) << 1; nextCode[b] = code; }
+    const table = new Int32Array(1 << maxBits);
+    for(let sym = 0; sym < lengths.length; sym++){
+      const len = lengths[sym];
+      if(!len) continue;
+      let c = nextCode[len]++, rev = 0;
+      for(let i = 0; i < len; i++){ rev = (rev << 1) | (c & 1); c >>>= 1; }
+      const val = (len << 16) | sym, step = 1 << len;
+      for(let idx = rev; idx < (1 << maxBits); idx += step) table[idx] = val;
+    }
+    return { table, maxBits };
+  };
+  const decode = tree => {
+    while(bitCnt < tree.maxBits){ bitBuf |= (src[pos++] || 0) << bitCnt; bitCnt += 8; }
+    const entry = tree.table[bitBuf & ((1 << tree.maxBits) - 1)];
+    const len = entry >>> 16;
+    bitBuf >>>= len; bitCnt -= len;
+    return entry & 0xffff;
+  };
+  const fixedLit = new Uint8Array(288);
+  for(let i = 0; i <= 143; i++) fixedLit[i] = 8;
+  for(let i = 144; i <= 255; i++) fixedLit[i] = 9;
+  for(let i = 256; i <= 279; i++) fixedLit[i] = 7;
+  for(let i = 280; i <= 287; i++) fixedLit[i] = 8;
+  const fixedDist = new Uint8Array(32); fixedDist.fill(5);
+  const FIX_L = buildTree(fixedLit), FIX_D = buildTree(fixedDist);
+  const LEN_BASE = [3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258];
+  const LEN_EXT  = [0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0];
+  const DST_BASE = [1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577];
+  const DST_EXT  = [0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13];
+  const CL_ORD   = [16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15];
+  let bfinal = 0;
+  while(!bfinal){
+    bfinal = bits(1);
+    const btype = bits(2);
+    if(btype === 0){
+      bitBuf = 0; bitCnt = 0;
+      const len = src[pos] | (src[pos + 1] << 8); pos += 4;
+      ensure(len);
+      out.set(src.subarray(pos, pos + len), outLen);
+      pos += len; outLen += len;
+    }else{
+      let lt = FIX_L, dt = FIX_D;
+      if(btype === 2){
+        const hlit = bits(5) + 257, hdist = bits(5) + 1, hclen = bits(4) + 4;
+        const cl = new Uint8Array(19);
+        for(let i = 0; i < hclen; i++) cl[CL_ORD[i]] = bits(3);
+        const ct = buildTree(cl);
+        const lens = new Uint8Array(hlit + hdist);
+        for(let i = 0; i < lens.length; ){
+          const s = decode(ct);
+          if(s < 16) lens[i++] = s;
+          else if(s === 16){ let r = bits(2) + 3, p = lens[i - 1]; while(r--) lens[i++] = p; }
+          else if(s === 17){ let r = bits(3) + 3; while(r--) lens[i++] = 0; }
+          else{ let r = bits(7) + 11; while(r--) lens[i++] = 0; }
+        }
+        lt = buildTree(lens.subarray(0, hlit));
+        dt = buildTree(lens.subarray(hlit));
+      }
+      while(true){
+        const sym = decode(lt);
+        if(sym === 256) break;
+        if(sym < 256){ ensure(1); out[outLen++] = sym; }
+        else{
+          const li = sym - 257;
+          const length = LEN_BASE[li] + (LEN_EXT[li] ? bits(LEN_EXT[li]) : 0);
+          const di = decode(dt);
+          const dist = DST_BASE[di] + (DST_EXT[di] ? bits(DST_EXT[di]) : 0);
+          ensure(length);
+          let srcIdx = outLen - dist;
+          for(let k = 0; k < length; k++) out[outLen++] = out[srcIdx++];
+        }
+      }
+    }
+  }
+  return out.subarray(0, outLen);
+}
+async function gunzipBytes(u8){
+  if(typeof DecompressionStream === "function"){
+    try{
+      const ds = new DecompressionStream("gzip");
+      const stream = new Blob([u8]).stream().pipeThrough(ds);
+      return new Uint8Array(await new Response(stream).arrayBuffer());
+    }catch(_){}
+  }
+  let off = 10;
+  const flg = u8[3];
+  if(flg & 4) off += 2 + (u8[off] | (u8[off + 1] << 8));
+  if(flg & 8) while(u8[off++]);
+  if(flg & 16) while(u8[off++]);
+  if(flg & 2) off += 2;
+  const raw = inflateRawJS(u8.subarray(off, u8.length - 8));
+  return raw;
+}
+
+/* Надёжная загрузка с таймаутом и автоповтором для мобильных сетей */
+async function fetchWithRetry(url, opts = {}, timeoutMs = 12000, retries = 2){
+  let lastErr;
+  for(let attempt = 0; attempt <= retries; attempt++){
+    const ctrl = typeof AbortController === "function" ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+    try{
+      const r = await fetch(url, ctrl ? {...opts, signal: ctrl.signal} : opts);
+      if(timer) clearTimeout(timer);
+      if(r.status >= 500 && attempt < retries) throw new Error("HTTP " + r.status);
+      return r;
+    }catch(err){
+      if(timer) clearTimeout(timer);
+      lastErr = err;
+      if(attempt < retries){
+        await new Promise(res => setTimeout(res, 450 * (attempt + 1)));
+      }
+    }
+  }
+  throw lastErr || new Error("network");
+}
+
+function verUrl(path){
+  return SEC.ver ? `${path}?v=${encodeURIComponent(SEC.ver)}` : path;
+}
+
+async function pruneOldCaches(keepName){
+  if(!("caches" in window)) return;
+  try{
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(k => k.startsWith("pa-enc-") && k !== keepName).map(k => caches.delete(k)));
+  }catch(_){}
+}
+
+/* Чтение зашифрованного .enc файла (кэшируются ТОЛЬКО зашифрованные байты AES-256!) */
+async function fetchEncBytes(path, cacheable = false, timeoutMs = 15000){
+  const url = cacheable ? verUrl(path) : path;
+  const cacheName = (cacheable && SEC.ver && ("caches" in window)) ? `pa-enc-${SEC.ver}` : null;
+  if(cacheName){
+    try{
+      const c = await caches.open(cacheName);
+      const hit = await c.match(url);
+      if(hit) return new Uint8Array(await hit.arrayBuffer());
+    }catch(_){}
+  }
+  const r = await fetchWithRetry(url, cacheable ? {} : {cache:"no-cache"}, timeoutMs, 2);
+  if(!r.ok) throw new Error("fetch " + path + ":" + r.status);
+  const ab = await r.arrayBuffer();
+  if(cacheName){
+    try{
+      const c = await caches.open(cacheName);
+      c.put(url, new Response(ab.slice(0), {headers:{"Content-Type":"application/octet-stream"}})).catch(()=>{});
+    }catch(_){}
+  }
+  return new Uint8Array(ab);
+}
 
 async function deriveAES(pw, saltBuf, iter){
   const base = await crypto.subtle.importKey("raw",
@@ -510,12 +690,16 @@ async function deriveAES(pw, saltBuf, iter){
 async function importAES(rawBuf){
   return crypto.subtle.importKey("raw", rawBuf, "AES-GCM", false, ["decrypt"]);
 }
-async function decFile(path, key){
-  const r = await fetch(path);
-  if(!r.ok) throw new Error("fetch "+path+":"+r.status);
-  const buf = new Uint8Array(await r.arrayBuffer());
-  const iv = buf.slice(4, 16);              // MAGIC(4) + IV(12) + данные
-  return crypto.subtle.decrypt({name:"AES-GCM", iv}, key, buf.slice(16));
+async function decFile(path, key, cacheable = false){
+  const buf = await fetchEncBytes(path, cacheable);
+  const magic = String.fromCharCode(buf[0], buf[1], buf[2], buf[3]);
+  const iv = buf.slice(4, 16);
+  const plainAb = await crypto.subtle.decrypt({name:"AES-GCM", iv}, key, buf.slice(16));
+  if(magic === "PAZ1"){
+    const u8 = await gunzipBytes(new Uint8Array(plainAb));
+    return u8.buffer.slice(u8.byteOffset, u8.byteOffset + u8.byteLength);
+  }
+  return plainAb;
 }
 function parseBundle(ab){
   const dv = new DataView(ab, 0, 8);
@@ -558,6 +742,70 @@ function imgSrc(name){
   return SEC.urls[k] || "";
 }
 
+function refreshVisibleCovers(){
+  document.querySelectorAll("#grid img[data-src]").forEach(img => {
+    const u = thumbSrc(img.dataset.src);
+    if(u && img.getAttribute("src") !== u){
+      img.src = u;
+      img.classList.remove("img-ph");
+    }
+  });
+}
+
+async function ensureCovers(kind){
+  if(SEC.mode !== "secure" || !SEC.v2) return;
+  if(SEC.v3){
+    const k = kind === "slide" ? "slide" : "micro";
+    if(!SEC.coverPromises[k]){
+      const file = k === "slide" ? "secure/covers_slide.enc" : "secure/covers_micro.enc";
+      SEC.coverPromises[k] = decFile(file, SEC.key, true).then(ab => {
+        const b = parseBundle(ab);
+        for(const [fn, [o, l, mime]] of Object.entries(b.header)){
+          if(!SEC.thumbUrls[fn]){
+            SEC.thumbUrls[fn] = URL.createObjectURL(b.blob.slice(b.skip + o, b.skip + o + l, mime));
+          }
+        }
+        refreshVisibleCovers();
+      }).catch(err => {
+        delete SEC.coverPromises[k];
+        console.warn("Covers load error:", k, err);
+      });
+    }
+    await SEC.coverPromises[k];
+    // Если в режиме «По стеклу» у части карточек нет стекла — догружаем обложки микроскопа для запасных карточек
+    if(k === "slide" && !SEC.coverPromises["micro"]){
+      ensureCovers("micro");
+    }
+  }else if(!SEC.coverPromises["legacy_thumbs"]){
+    SEC.coverPromises["legacy_thumbs"] = decFile("secure/thumbs.enc", SEC.key, true).then(ab => {
+      const tb = parseBundle(ab);
+      SEC.thumbHeader = tb.header;
+      SEC.thumbSkip = tb.skip;
+      SEC.thumbBlob = tb.blob;
+      refreshVisibleCovers();
+    }).catch(err => {
+      delete SEC.coverPromises["legacy_thumbs"];
+      console.warn("Thumbs load error:", err);
+    });
+    await SEC.coverPromises["legacy_thumbs"];
+  }
+}
+
+async function ensureSecJson(key, encPath){
+  if(SEC.json[key]) return SEC.json[key];
+  if(!SEC.jsonPromises[key]){
+    SEC.jsonPromises[key] = decFile(encPath, SEC.key, true).then(ab => {
+      const parsed = JSON.parse(new TextDecoder().decode(ab));
+      SEC.json[key] = parsed;
+      return parsed;
+    }).catch(err => {
+      delete SEC.jsonPromises[key];
+      throw err;
+    });
+  }
+  return SEC.jsonPromises[key];
+}
+
 async function ensurePacksFor(names){
   if(SEC.mode !== "secure" || !SEC.v2 || !SEC.manifest) return false;
   const f2p = SEC.manifest.file_to_pack || {};
@@ -566,7 +814,7 @@ async function ensurePacksFor(names){
   if(!needed.length) return false;
   await Promise.all(needed.map(pid => {
     if(!SEC.packPromises[pid]){
-      SEC.packPromises[pid] = decFile(`secure/packs/${pid}.enc`, SEC.key).then(ab => {
+      SEC.packPromises[pid] = decFile(`secure/packs/${pid}.enc`, SEC.key, true).then(ab => {
         const b = parseBundle(ab);
         SEC.packBlobs[pid] = b;
         for(const [fn, [o, l, mime]] of Object.entries(b.header)){
@@ -585,9 +833,13 @@ async function ensurePacksFor(names){
 }
 
 async function tryLogin(login, pw){
-  const res = await fetch("users.json", {cache:"no-store"});
-  if(!res.ok) throw new Error("users.json");
-  const conf = await res.json();
+  let conf = SEC.usersConf;
+  if(!conf){
+    const res = await fetchWithRetry("users.json", {cache:"no-store"}, 10000, 2);
+    if(!res.ok) throw new Error("users.json");
+    conf = await res.json();
+    SEC.usersConf = conf;
+  }
   const u = (conf.users || []).find(x => x.login === login);
   if(!u) return false;
   const dk = await deriveAES(pw, b64buf(u.salt), conf.iter || 200000);
@@ -603,34 +855,23 @@ async function tryLogin(login, pw){
   return true;
 }
 
-async function unlockAll(statusEl){
+/* Мгновенная разблокировка при входе (~25 КБ вместо 13 МБ!) */
+async function unlockBoot(statusEl){
   const st = m => { if(statusEl) statusEl.textContent = m; };
-  st("Расшифровываю атлас…");
-  SEC.json["atlas"] =
-    JSON.parse(new TextDecoder().decode(await decFile("secure/data.enc", SEC.key)));
-  st("Расшифровываю теорию…");
-  SEC.json["theory-common"] =
-    JSON.parse(new TextDecoder().decode(await decFile("secure/theory_common.enc", SEC.key)));
-  SEC.json["theory-private"] =
-    JSON.parse(new TextDecoder().decode(await decFile("secure/theory_private.enc", SEC.key)));
-  SEC.json["practical"] =
-    JSON.parse(new TextDecoder().decode(await decFile("secure/practical.enc", SEC.key)));
-  st("Расшифровываю методички…");
-  SEC.json["guides"] =
-    JSON.parse(new TextDecoder().decode(await decFile("secure/method_guides.enc", SEC.key)));
-  st("Подготавливаю галерею…");
-  // Сначала пробуем новый быстрый формат v2 (manifest.enc + thumbs.enc), иначе legacy v1 (images.enc)
+  st("Открываю атлас…");
   try{
-    const mb = await decFile("secure/manifest.enc", SEC.key);
+    const mb = await decFile("secure/manifest.enc", SEC.key, false);
     SEC.manifest = JSON.parse(new TextDecoder().decode(mb));
-    const tb = parseBundle(await decFile("secure/thumbs.enc", SEC.key));
-    SEC.thumbHeader = tb.header;
-    SEC.thumbSkip = tb.skip;
-    SEC.thumbBlob = tb.blob;
     SEC.v2 = true;
-  }catch(_){
-    SEC.v2 = false;
-    const ib = parseBundle(await decFile("secure/images.enc", SEC.key));
+    SEC.v3 = !!(SEC.manifest.version >= 3 || SEC.manifest.has_covers);
+    SEC.ver = SEC.manifest.v || "";
+    if(SEC.ver) pruneOldCaches(`pa-enc-${SEC.ver}`);
+    await ensureSecJson("atlas", "secure/data.enc");
+  }catch(e){
+    // Фоллбэк на старый формат v1 (images.enc), если manifest.enc отсутствует
+    SEC.v2 = false; SEC.v3 = false; SEC.ver = "";
+    SEC.json["atlas"] = JSON.parse(new TextDecoder().decode(await decFile("secure/data.enc", SEC.key, false)));
+    const ib = parseBundle(await decFile("secure/images.enc", SEC.key, false));
     SEC.imgHeader = ib.header;
     SEC.imgSkip = ib.skip;
     SEC.imgBlob = ib.blob;
@@ -639,11 +880,22 @@ async function unlockAll(statusEl){
 
 function showLogin(msg){
   $("#loginWrap").classList.add("show");
-  if(msg) $("#loginStatus").textContent = msg;
+  if(msg !== undefined) $("#loginStatus").textContent = msg;
+}
+
+function scheduleIdlePrefetch(){
+  if(SEC.mode !== "secure" || !SEC.v3 || !SEC.ver) return;
+  const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  if(conn && (conn.saveData || /2g/.test(conn.effectiveType || ""))) return;
+  setTimeout(() => {
+    ["secure/theory_common.enc", "secure/theory_private.enc", "secure/practical.enc"].forEach(p => {
+      fetchEncBytes(p, true, 15000).catch(()=>{});
+    });
+  }, 2500);
 }
 
 function startApp(){
-  const ub = $("#userbox"), lo = $("#logout");
+  const ub = $("#userbox");
   if(SEC.mode === "secure"){
     ub.style.display = "block";
     $("#uLogin").textContent = SEC.login || "";
@@ -651,25 +903,43 @@ function startApp(){
     ub.style.display = "none";
   }
   loadData();
-  Object.keys(DATA_FILES).forEach(k => loadTheory(k));
-  loadGuides();
-  switchTab(["atlas","theory-common","theory-private","guides","exam"]
-    .includes(location.hash.replace("#","")) ? location.hash.replace("#","") : "atlas");
+  ensureCovers(state.viewMode).then(() => scheduleIdlePrefetch());
+  const initialTab = ["atlas","theory-common","theory-private","guides","exam"]
+    .includes(location.hash.replace("#","")) ? location.hash.replace("#","") : "atlas";
+  switchTab(initialTab);
 }
 
 async function boot(){
-  let secure = false;
+  $("#loginRetry").style.display = "none";
+  $("#loginErr").textContent = "";
+  let slowTimer = setTimeout(() => showLogin("Подключаюсь к серверу…"), 180);
+  let r;
   try{
-    const r = await fetch("users.json", {cache:"no-store"});
-    secure = r.ok;
-  }catch(_){}
-  SEC.mode = secure ? "secure" : "plain";
-  if(!secure){
+    r = await fetchWithRetry("users.json", {cache:"no-store"}, 9000, 2);
+  }catch(_){
+    clearTimeout(slowTimer);
+    showLogin("");
+    $("#loginErr").innerHTML = "Мобильный оператор долго отвечает или блокирует соединение.<br>Нажмите «Повторить», переключитесь на Wi-Fi или откройте резервную ссылку сайта.";
+    $("#loginRetry").style.display = "";
+    return;
+  }
+  clearTimeout(slowTimer);
+  if(r.status === 404){
+    $("#loginWrap").classList.remove("show");
+    SEC.mode = "plain";
     startApp();
     return;
   }
+  if(!r.ok){
+    showLogin("");
+    $("#loginErr").textContent = "Сервер временно недоступен (код " + r.status + "). Попробуйте повторить.";
+    $("#loginRetry").style.display = "";
+    return;
+  }
+  SEC.mode = "secure";
+  try{ SEC.usersConf = await r.json(); }catch(_){}
   if(!window.crypto || !crypto.subtle){
-    showLogin();
+    showLogin("");
     $("#loginErr").textContent =
       "Здесь недоступно шифрование. Откройте сайт по адресу, начинающемуся с https://";
     return;
@@ -681,34 +951,38 @@ async function boot(){
       SEC.rawB64 = saved;
       SEC.key = await importAES(b64buf(saved));
       SEC.login = sessionStorage.getItem("pa_login") || "";
-      await unlockAll($("#loginStatus"));
+      await unlockBoot($("#loginStatus"));
       $("#loginWrap").classList.remove("show");
       startApp();
       return;
     }catch(_){ sessionStorage.removeItem("pa_key"); }
   }
-  showLogin();
+  showLogin("");
 }
+$("#loginRetry").addEventListener("click", () => boot());
 $("#loginForm").addEventListener("submit", async e => {
   e.preventDefault();
   const name = $("#loginName").value.trim();
   const pw = $("#loginPass").value;
   const err = $("#loginErr"), st = $("#loginStatus");
-  err.textContent = ""; st.textContent = "";
-  if(!name || !pw){ err.textContent = "Введите логин и пароль."; return; }
+  err.textContent = ""; st.textContent = "Проверяю пароль…";
+  $("#loginRetry").style.display = "none";
+  if(!name || !pw){ st.textContent = ""; err.textContent = "Введите логин и пароль."; return; }
   const btn = $("#loginForm").querySelector("button");
   btn.disabled = true;
   let authed = false;
   try{
     authed = await tryLogin(name, pw);
-    if(!authed){ err.textContent = "Неверный логин или пароль."; return; }
-    await unlockAll(st);
+    if(!authed){ st.textContent = ""; err.textContent = "Неверный логин или пароль."; return; }
+    await unlockBoot(st);
     $("#loginWrap").classList.remove("show");
     $("#loginPass").value = "";
+    st.textContent = "";
     startApp();
   }catch(_){
+    st.textContent = "";
     err.textContent = authed
-      ? "Ошибка при расшифровке данных — обновите страницу (F5) и попробуйте снова."
+      ? "Не удалось загрузить базу через мобильную сеть. Нажмите «Войти» ещё раз или проверьте интернет."
       : "Неверный логин или пароль.";
   }finally{
     btn.disabled = false;
@@ -943,8 +1217,9 @@ function renderGrid(){
     return `
     <article class="card" data-id="${p.id}">
       <div class="thumb">
-        ${img?`<img loading="lazy" src="${esc(img)}" alt="${esc(p.name)}">`
-             :`<div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:40px">🔬</div>`}
+        ${chosenPath
+             ? `<img loading="lazy" data-src="${esc(chosenPath)}" class="${img?"":"img-ph"}" src="${esc(img||EMPTY_GIF)}" alt="${esc(p.name)}">`
+             : `<div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:40px">🔬</div>`}
         <span class="num">${String(p.id).padStart(2,"0")}</span>
         ${kindTag}
         ${countLabel?`<span class="photos">${countLabel}</span>`:""}
@@ -1128,7 +1403,7 @@ function updateGallery(keepZoom){
   const cur = imgs[state.mIdx];
   $("#gZoomBar").style.display = "";
   $("#gPrev").style.display = $("#gNext").style.display = imgs.length>1 ? "" : "none";
-  $("#gImg").src = imgSrc(cur.src);
+  $("#gImg").src = imgSrc(cur.src) || EMPTY_GIF;
   $("#gImg").alt = `${state.mPrep.name} — фото ${state.mIdx+1}`;
   $("#gCount").textContent = `${state.mIdx+1} / ${imgs.length}`;
   const kindEl = $("#gKind");
@@ -1137,7 +1412,7 @@ function updateGallery(keepZoom){
   kindEl.textContent = cur.kind === "slide" ? "🪟 Предметное стекло" : "🔬 Под микроскопом";
 
   $("#gThumbs").innerHTML = imgs.map((item,i)=>
-    `<img src="${esc(thumbSrc(item.src))}" data-i="${i}" class="${i===state.mIdx?"cur":""}" title="${item.kind==="slide"?"Предметное стекло":"Под микроскопом"}" alt="миниатюра ${i+1}">`).join("");
+    `<img src="${esc(thumbSrc(item.src)||EMPTY_GIF)}" data-i="${i}" class="${i===state.mIdx?"cur":""}" title="${item.kind==="slide"?"Предметное стекло":"Под микроскопом"}" alt="миниатюра ${i+1}">`).join("");
   $("#gThumbs").querySelectorAll("img").forEach(t=>{
     t.addEventListener("click",()=>{ state.mIdx = Number(t.dataset.i); updateGallery(); });
   });
@@ -1198,6 +1473,7 @@ $("#viewSeg").querySelectorAll("button").forEach(b=>{
     state.viewMode = b.dataset.view;
     try{ localStorage.setItem("pa_viewmode", state.viewMode); }catch(_){}
     renderGrid();
+    ensureCovers(state.viewMode);
   });
 });
 try{
@@ -1208,15 +1484,15 @@ try{
   }
 }catch(_){}
 
-/* ---------------- вкладки: теория, практика, экзамен ---------------- */
+/* ---------------- вкладки: теория, практика, экзамен (ленивая подгрузка) ---------------- */
 const DATA_FILES = {
-  "theory-common": { file:"theory_common.json", el:"#theoryCommonContent",
+  "theory-common": { file:"theory_common.json", enc:"secure/theory_common.enc", el:"#theoryCommonContent",
     title:"Общая патологическая анатомия", prefix:"tc", withSections:false,
     note:"", searchPlaceholder:"Поиск по вопросам 1–35…" },
-  "theory-private": { file:"theory_private.json", el:"#theoryPrivateContent",
+  "theory-private": { file:"theory_private.json", enc:"secure/theory_private.enc", el:"#theoryPrivateContent",
     title:"Частная патологическая анатомия", prefix:"tp", withSections:true,
     note:"", searchPlaceholder:"Поиск по вопросам 36–98…" },
-  "practical": { file:"practical.json", el:"#practicalContent",
+  "practical": { file:"practical.json", enc:"secure/practical.enc", el:"#practicalContent",
     title:"Практическая часть", prefix:"pr", withSections:false, noTab:true,
     note:"", searchPlaceholder:"Поиск по практическим вопросам…" },
 };
@@ -1229,29 +1505,36 @@ function plainText(html){
   return (d.textContent||"").toLowerCase();
 }
 
-async function loadTheory(key){
+async function loadTheory(key, renderDom = true){
   const cfg = DATA_FILES[key];
   const el = cfg.el ? document.querySelector(cfg.el) : null;
-  let items = null;
-  try{
-    if(SEC.mode === "secure"){
-      items = SEC.json[key];
-    }else{
-      const res = await fetch(cfg.file);
-      if(res.ok) items = await res.json();
+  if(theoryData[key]){
+    if(renderDom && el && !cfg.noTab && !SEC.tabReady[key]){
+      renderTheory(key);
+      SEC.tabReady[key] = true;
     }
-  }catch(_){}
+    return true;
+  }
+  let items = null;
+  if(SEC.mode === "secure"){
+    items = await ensureSecJson(key, cfg.enc);
+  }else{
+    const res = await fetchWithRetry(cfg.file, {}, 12000, 1);
+    if(res.ok) items = await res.json();
+  }
   if(!Array.isArray(items) || !items.length){
-    if(el) el.innerHTML = `<div class="placeholder">
+    if(renderDom && el) el.innerHTML = `<div class="placeholder">
       <h2>📘 ${cfg.title}</h2>
-      <p>Не найден файл <b>${cfg.file}</b>. Положите его рядом с <b>index.html</b> и обновите страницу.
-      Формат файла описан в <b>README.md</b> (раздел о файлах теории).</p>
+      <p>Не найден файл <b>${cfg.file}</b>. Положите его рядом с <b>index.html</b> и обновите страницу.</p>
     </div>`;
-    return;
+    return false;
   }
   theoryData[key] = items;
-  if(el && !cfg.noTab) renderTheory(key);
-  buildExam();
+  if(renderDom && el && !cfg.noTab && !SEC.tabReady[key]){
+    renderTheory(key);
+    SEC.tabReady[key] = true;
+  }
+  return true;
 }
 
 function theoryItemHtml(cfg, it){
@@ -1424,8 +1707,8 @@ function buildExam(){
   });
 }
 
-function goTo(tabKey, n){
-  switchTab(tabKey);
+async function goTo(tabKey, n){
+  await switchTab(tabKey);
   const cfg = DATA_FILES[tabKey];
   if(!cfg) return;
   requestAnimationFrame(()=>{
@@ -1444,15 +1727,16 @@ let guidesData = null;
 
 async function loadGuides(){
   const el = document.querySelector("#guidesContent");
-  let d = null;
-  try{
+  if(SEC.tabReady["guides"]) return;
+  let d = guidesData;
+  if(!d){
     if(SEC.mode === "secure"){
-      d = SEC.json["guides"];
+      d = await ensureSecJson("guides", "secure/method_guides.enc");
     }else{
-      const res = await fetch("method_guides.json");
+      const res = await fetchWithRetry("method_guides.json", {}, 15000, 1);
       if(res.ok) d = await res.json();
     }
-  }catch(_){}
+  }
   if(!d || !d.general || !d.private){
     el.innerHTML = `<div class="placeholder">
       <h2>📚 Методические пособия кафедры</h2>
@@ -1463,6 +1747,7 @@ async function loadGuides(){
   }
   guidesData = d;
   renderGuides();
+  SEC.tabReady["guides"] = true;
 }
 
 function guideBlockHTML(key){
@@ -1534,11 +1819,66 @@ function renderGuides(){
   upd();
 }
 
-/* переключение вкладок (с поддержкой кнопки «назад» через #hash) */
-function switchTab(name){
+const tabInflight = {};
+function renderTabRetry(elSel, tabName){
+  const el = document.querySelector(elSel);
+  if(!el) return;
+  el.innerHTML = `<div class="error-box" style="text-align:center">
+    <b>Не удалось загрузить раздел через мобильную сеть</b>
+    Проверьте сигнал интернета и нажмите кнопку ниже.<br>
+    <button type="button" class="btn-accent" style="margin-top:12px" data-retry-tab="${esc(tabName)}">🔄 Повторить загрузку</button>
+  </div>`;
+  el.querySelector("[data-retry-tab]")?.addEventListener("click", () => ensureTabLoaded(tabName));
+}
+
+async function ensureTabLoaded(name){
+  if(!SEC.mode || (SEC.mode === "secure" && !SEC.key)) return;
+  if(name === "atlas" || SEC.tabReady[name]) return;
+  if(tabInflight[name]) return tabInflight[name];
+
+  const boxMap = {
+    "theory-common": "#theoryCommonContent",
+    "theory-private": "#theoryPrivateContent",
+    "guides": "#guidesContent",
+    "exam": "#examContent",
+  };
+  const elSel = boxMap[name];
+  const el = elSel ? document.querySelector(elSel) : null;
+  if(el && !SEC.tabReady[name]){
+    el.innerHTML = `<div class="loading"><div class="spinner"></div>Загружаю раздел…</div>`;
+  }
+
+  tabInflight[name] = (async () => {
+    try{
+      if(name === "theory-common" || name === "theory-private"){
+        await loadTheory(name, true);
+      }else if(name === "guides"){
+        await loadGuides();
+      }else if(name === "exam"){
+        await Promise.all([
+          loadTheory("theory-common", false),
+          loadTheory("theory-private", false),
+          loadTheory("practical", false),
+        ]);
+        buildExam();
+        SEC.tabReady["exam"] = true;
+      }
+    }catch(err){
+      console.warn("Tab load error:", name, err);
+      if(elSel) renderTabRetry(elSel, name);
+    }finally{
+      delete tabInflight[name];
+    }
+  })();
+  return tabInflight[name];
+}
+
+/* переключение вкладок (с поддержкой кнопки «назад» через #hash и ленивой подгрузкой) */
+async function switchTab(name){
   document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));
   document.querySelectorAll(".tab-panel").forEach(p=>p.classList.toggle("active",p.id==="tab-"+name));
   if(location.hash !== "#"+name) history.replaceState(null,"","#"+name);
+  await ensureTabLoaded(name);
 }
 document.querySelectorAll("#tabs button").forEach(b=>{
   b.addEventListener("click",()=>switchTab(b.dataset.tab));
