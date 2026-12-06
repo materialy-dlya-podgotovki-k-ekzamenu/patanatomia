@@ -115,8 +115,23 @@ main{max-width:1200px;margin:0 auto;padding:20px 16px 60px}
 .modal{background:var(--card);border-radius:18px;max-width:980px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.3);
   animation:pop .18s ease}
 @keyframes pop{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
-.mhead{display:flex;align-items:flex-start;gap:12px;padding:18px 20px 12px;border-bottom:1px solid var(--border);
-  position:sticky;top:0;background:var(--card);border-radius:18px 18px 0 0;z-index:2}
+.mhead{display:flex;flex-direction:column;gap:10px;padding:15px 20px 11px;border-bottom:1px solid var(--border);
+  position:sticky;top:0;background:var(--card);border-radius:18px 18px 0 0;z-index:6}
+.mhead-top{display:flex;align-items:flex-start;gap:12px;width:100%}
+.mprep-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px;border-top:1px dashed var(--border);width:100%}
+.mprep-btn{appearance:none;border:1.5px solid var(--border);background:#f8fafc;color:var(--ink);font:inherit;
+  font-size:.79rem;font-weight:600;padding:6px 11px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;
+  gap:6px;max-width:42%;min-width:0;transition:.15s}
+.mprep-btn:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-dark)}
+.mprep-btn .mp-lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mprep-pos{font-size:.77rem;color:var(--muted);font-weight:700;white-space:nowrap;text-align:center;padding:0 4px}
+.mprep-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:6px;margin-top:2px}
+.mprep-foot .mprep-btn{max-width:48%;flex:1;justify-content:center;padding:9px 12px;font-size:.83rem}
+@media(max-width:600px){
+  .mhead{padding:12px 14px 10px;gap:8px}
+  .mprep-btn{font-size:.75rem;padding:6px 8px;max-width:41%}
+  .mprep-pos{font-size:.72rem}
+}
 .mtitle{flex:1}
 .mtitle h2{font-size:1.15rem;line-height:1.3}
 .mtitle .sub{font-size:.8rem;color:var(--muted);margin-top:3px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
@@ -203,21 +218,77 @@ main{max-width:1200px;margin:0 auto;padding:20px 16px 60px}
 .ttools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .ttools .searchbox{flex:1 1 240px;min-width:200px}
 .tchips{margin-bottom:10px}
-details.qa.theory{border-radius:12px}
+details.qa.theory{border-radius:12px;scroll-margin-top:132px}
+.chkrow{scroll-margin-top:132px}
 details.qa.theory summary{display:flex;gap:10px;align-items:flex-start}
 details.qa.theory summary::after{top:14px}
 .qnum{flex:0 0 auto;min-width:36px;text-align:center;background:var(--accent-soft);color:var(--accent-dark);
   font-weight:700;border-radius:8px;padding:2px 8px;font-size:.82rem;margin-top:1px}
 .qtitle{flex:1;font-weight:600;font-size:.93rem;line-height:1.4}
-.ans.html{overflow-x:auto;font-size:.9rem}
-.ans.html p{margin:8px 0}
-.ans.html ul,.ans.html ol{margin:8px 0 8px 22px}
+.ans.html{overflow-x:auto;font-size:.91rem;white-space:normal;line-height:1.64}
+.ans.html h4{margin:14px 0 6px;font-size:.79rem;font-weight:800;text-transform:uppercase;letter-spacing:.45px;
+  color:var(--accent-dark);padding-left:9px;border-left:3px solid var(--accent);line-height:1.35}
+.ans.html h4:first-child{margin-top:4px}
+.ans.html p{margin:7px 0}
+.ans.html ul,.ans.html ol{margin:6px 0 8px 22px}
 .ans.html li{margin-bottom:4px}
 .ans.html table{border-collapse:collapse;margin:10px 0;font-size:.84rem}
 .ans.html th,.ans.html td{border:1px solid var(--border);padding:6px 10px;text-align:left}
 .ans.html th{background:#f1f5f9}
-details.flash{animation:flashbg 1.4s ease}
-@keyframes flashbg{0%{background:#fef9c3}100%{background:transparent}}
+.ans.html .pr-links{margin-top:10px;padding-top:8px;border-top:1px dashed var(--border);font-size:.84rem;color:var(--muted)}
+details.flash{animation:flashbg 1.6s ease}
+@keyframes flashbg{0%{background:#fef08a}100%{background:transparent}}
+
+/* ---------- внутрисайтовые ссылки «см. в. N» / «преп. №N» ---------- */
+a.qref,a.pref,a.eref{display:inline-flex;align-items:center;gap:3px;padding:1px 8px;border-radius:999px;
+  font-size:.81rem;font-weight:700;text-decoration:none;cursor:pointer;transition:.15s;line-height:1.45;vertical-align:baseline}
+a.qref{background:var(--accent-soft);color:var(--accent-dark);border:1px solid rgba(15,118,110,.28)}
+a.qref:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+a.pref{background:#f3e8ff;color:#6d28d9;border:1px solid rgba(124,58,237,.28)}
+a.pref:hover{background:#7c3aed;color:#fff;border-color:#7c3aed}
+a.eref{background:#fef3c7;color:#92400e;border:1px solid rgba(217,119,6,.3)}
+a.eref:hover{background:#d97706;color:#fff;border-color:#d97706}
+.msec.qrefs-box{background:#f0fdfa;border-color:#99f6e4}
+.msec.qrefs-box h3{color:var(--accent-dark)}
+.qref-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
+.qref-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:10px;background:#fff;
+  border:1.5px solid #99f6e4;color:var(--accent-dark);font-size:.82rem;font-weight:600;text-decoration:none;
+  transition:.15s;max-width:100%}
+.qref-chip:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.qref-chip .qc-num{font-weight:800;white-space:nowrap}
+.qref-chip .qc-ttl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500;opacity:.92}
+
+/* плавающая кнопка быстрого возврата после перехода по ссылке */
+.back-pill{position:fixed;left:16px;bottom:16px;z-index:90;display:none;align-items:center;gap:8px;
+  background:#0f172a;color:#fff;border-radius:999px;padding:8px 10px 8px 14px;box-shadow:0 12px 30px rgba(15,23,42,.32);
+  font-size:.82rem;max-width:calc(100vw - 32px)}
+.back-pill.show{display:inline-flex}
+.back-pill button.bp-go{appearance:none;border:none;background:transparent;color:#fff;font:inherit;font-weight:600;
+  cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0;text-align:left}
+.back-pill button.bp-go:hover{color:#5eead4}
+.back-pill button.bp-x{appearance:none;border:none;background:rgba(255,255,255,.15);color:#cbd5e1;width:22px;height:22px;
+  border-radius:50%;font-size:12px;cursor:pointer;flex:0 0 auto;line-height:1}
+.back-pill button.bp-x:hover{background:rgba(255,255,255,.28);color:#fff}
+
+/* ---------- подвал сайта: сноска с источниками ---------- */
+.site-footer{max-width:1280px;margin:26px auto 0;padding:0 16px 36px}
+.foot-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:16px 20px;color:#475569;font-size:.82rem;line-height:1.55}
+.foot-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
+.foot-title{font-weight:700;color:var(--ink);font-size:.87rem}
+.foot-note{margin-top:4px;color:var(--muted);font-size:.8rem}
+.sources-details{margin-top:10px;border-top:1px dashed var(--border);padding-top:10px}
+.sources-details summary{cursor:pointer;font-weight:600;color:var(--accent-dark);font-size:.82rem;list-style:none;
+  display:inline-flex;align-items:center;gap:6px;user-select:none}
+.sources-details summary::-webkit-details-marker{display:none}
+.sources-details summary::after{content:"▾";font-size:.9rem;transition:transform .18s}
+.sources-details[open] summary::after{transform:rotate(180deg)}
+.sources-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin-top:12px}
+.src-group{background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:11px 13px}
+.src-group h4{font-size:.77rem;text-transform:uppercase;letter-spacing:.4px;color:var(--accent-dark);margin:0 0 7px}
+.src-group ul{margin:0 0 0 16px;padding:0;font-size:.78rem;color:#334155}
+.src-group li{margin-bottom:5px}
+.src-group li:last-child{margin-bottom:0}
 
 /* ---------- экзамен: чек-лист подготовки ---------- */
 .exambar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--card);
@@ -393,6 +464,61 @@ details.flash{animation:flashbg 1.4s ease}
 </section>
 
 </main>
+
+<!-- ================= ПОДВАЛ: СНОСКА С ИСПОЛЬЗОВАННЫМИ ИСТОЧНИКАМИ ================= -->
+<footer class="site-footer" id="siteFooter">
+  <div class="foot-card">
+    <div class="foot-head">
+      <div class="foot-title">📚 Сноска об использованных источниках и учебно-методической базе</div>
+      <div style="font-size:.76rem;color:var(--muted)">Общая и частная патологическая анатомия · Экзаменационный курс</div>
+    </div>
+    <p class="foot-note">
+      Теоретические ответы (вопросы 1–98) и описания экзаменационных микропрепаратов составлены и выверены на основе
+      официальных экзаменационных материалов, лекционного курса, практикумов и методических пособий кафедры патологической анатомии ОрГМУ,
+      дополненных профильными руководствами, энциклопедическими изданиями и международными клинико-морфологическими базами данных.
+    </p>
+    <details class="sources-details">
+      <summary>Показать полный перечень использованных источников в документах</summary>
+      <div class="sources-grid">
+        <div class="src-group">
+          <h4>1. Учебно-методические материалы кафедры</h4>
+          <ul>
+            <li>Официальный перечень экзаменационных теоретических вопросов (1–98) и практических микропрепаратов (1–56) кафедры патологической анатомии ОрГМУ.</li>
+            <li>Учебно-методические пособия и практикумы кафедры по курсу общей и частной патологической анатомии (разделы «Микропрепараты» и «Макропрепараты», модули 1–3).</li>
+            <li>Учебный атлас микропрепаратов кафедры патологической анатомии ОрГМУ (части 1–2) и фонд учебных предметных стёкол кафедры.</li>
+            <li>Лекционный курс и учебные конспекты по общей и частной патологической анатомии; профильные учебные пособия медицинских вузов РФ (КФУ — «Воздушно-капельные инфекции»; ЯГМА — «Инфекционные болезни»).</li>
+          </ul>
+        </div>
+        <div class="src-group">
+          <h4>2. Учебники, руководства и энциклопедии</h4>
+          <ul>
+            <li><em>Robbins Basic Pathology</em> (9th ed., Elsevier) — Cellular Injury, Inflammation &amp; Repair, Hemodynamic Disorders, Neoplasia.</li>
+            <li><em>Nelson Textbook of Pediatrics</em> (Elsevier) — инфекционная и педиатрическая органная патология.</li>
+            <li><em>McMaster Textbook of Internal Medicine</em> (2022) — Acute Kidney Injury, Poststreptococcal Glomerulonephritis.</li>
+            <li><em>AAP Red Book: Report of the Committee on Infectious Diseases</em> (2024) — Salmonella &amp; enteric infections.</li>
+            <li><em>Большая медицинская энциклопедия (БМЭ)</em> — разделы «Туберкулёз», «Патоморфоз инфекционных болезней», «Скарлатина».</li>
+          </ul>
+        </div>
+        <div class="src-group">
+          <h4>3. Клинико-морфологические базы и публикации</h4>
+          <ul>
+            <li><em>StatPearls</em> (NCBI Bookshelf, NIH, 2023–2026) — Shock, Influenza, Acute Appendicitis, Yersinia Enterocolitis, Kwashiorkor, Vitamin Deficiencies.</li>
+            <li><em>Pathology Outlines</em> (2023–2025) — Amebic Colitis, Tubal Ectopic Pregnancy; <em>WebPathology</em> — Nodular Diabetic Glomerulosclerosis (Kimmelstiel–Wilson).</li>
+            <li><em>UpToDate</em> &amp; <em>American Cancer Society</em> — Barrett's Esophagus &amp; Dysplasia; <em>IARC / WHO</em>, <em>UNAIDS</em>, <em>GFMER</em>, <em>AASLD</em> (Alpha-1 Antitrypsin Deficiency).</li>
+            <li>Научные публикации: Stary H.C. et al. (<em>Circulation</em>, 1994 — классификация атеросклероза AHA); Fishbein M.C. (<em>Clin Cardiol</em>, 1990), <em>Heart</em> (2006), <em>Am J Cardiol</em> (1984) — реперфузионный некроз миокарда; Medzhitov R. (<em>Cell</em>, 2010) — воспаление; Taubenberger J.K., Morens D.M. (<em>Emerg Infect Dis</em>, 2008) — патоморфология гриппа; <em>Academic Pathology</em> (2021), <em>Frontiers in Microbiology</em> (2014), <em>Am J Clin Pathol</em> (1979), <em>HKMJ</em> (2018).</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+  </div>
+</footer>
+
+<!-- Плавающая плашка быстрого возврата после клика по «см. в. №...» -->
+<div class="back-pill" id="backNavPill">
+  <button type="button" class="bp-go" id="backNavGo"></button>
+  <button type="button" class="bp-x" id="backNavClose" title="Скрыть">✕</button>
+</div>
+
 <!-- ================= ЭКРАН ВХОДА ================= -->
 <div class="loginwrap" id="loginWrap">
   <div class="logincard">
@@ -437,11 +563,22 @@ details.flash{animation:flashbg 1.4s ease}
 <div class="overlay" id="overlay">
   <div class="modal" role="dialog" aria-modal="true">
     <div class="mhead">
-      <div class="mtitle">
-        <h2 id="mName"></h2>
-        <div class="sub" id="mSub"></div>
+      <div class="mhead-top">
+        <div class="mtitle">
+          <h2 id="mName"></h2>
+          <div class="sub" id="mSub"></div>
+        </div>
+        <button class="mclose" id="mClose" title="Закрыть (Esc)">✕</button>
       </div>
-      <button class="mclose" id="mClose" title="Закрыть (Esc)">✕</button>
+      <div class="mprep-bar" id="mPrepBar">
+        <button type="button" class="mprep-btn" id="mPrevPrep" title="Предыдущий препарат (Shift + ←)">
+          <span>←</span><span class="mp-lbl" id="mPrevLbl">Пред. препарат</span>
+        </button>
+        <div class="mprep-pos" id="mPrepPos" title="Перелистывание препаратов: кнопки или Shift + ← / →"></div>
+        <button type="button" class="mprep-btn" id="mNextPrep" title="Следующий препарат (Shift + →)">
+          <span class="mp-lbl" id="mNextLbl">След. препарат</span><span>→</span>
+        </button>
+      </div>
     </div>
     <div class="mbody">
       <div class="gallery">
@@ -1114,7 +1251,7 @@ async function loadData(){
     if(SEC.mode === "secure"){
       json = SEC.json["atlas"];
     }else{
-      const res = await fetch("data.json");
+      const res = await fetch("data.json?v=20261206");
       if(!res.ok) throw new Error(res.status);
       json = await res.json();
     }
@@ -1329,7 +1466,89 @@ function rebuildModalImgs(){
   }
 }
 
-async function openModal(id){
+function linkifyPrepRefs(escapedText){
+  if(!escapedText) return "";
+  return escapedText.replace(/([Сс]м\.?\s+)?(\bв\.\s*\d{1,2}(?:\s*,\s*в\.\s*\d{1,2})*)/g, (m, lead, listStr) => {
+    const hasLead = !!(lead && lead.trim());
+    const cap = hasLead && lead.trim().startsWith("С");
+    const nums = [...listStr.matchAll(/в\.\s*(\d{1,2})/g)].map(x => Number(x[1]));
+    if(!nums.length) return m;
+    const links = nums.map((qn, idx) => {
+      const lbl = (idx === 0 && !hasLead) ? `в. ${qn}` : `в. ${qn}`;
+      return `<a href="#q-${qn}" class="qref" data-qref="${qn}" title="Перейти к теоретическому вопросу №${qn}">${lbl}</a>`;
+    });
+    return (hasLead ? (cap ? "См. " : "см. ") : "") + links.join(", ");
+  });
+}
+
+function getTheoryTitleCached(qn){
+  const key = qn <= 35 ? "theory-common" : "theory-private";
+  const arr = theoryData[key];
+  if(!Array.isArray(arr)) return "";
+  const hit = arr.find(x => Number(x.n) === Number(qn));
+  return hit ? (hit.title || "") : "";
+}
+
+function getModalPrepSequence(){
+  const curList = filtered();
+  if(state.mPrep && curList.some(x => x.id === state.mPrep.id) && curList.length){
+    return curList;
+  }
+  return state.all;
+}
+
+function prepNavShortLabel(p, dirText){
+  if(!p) return dirText;
+  const num = `№${String(p.id).padStart(2,"0")}`;
+  const hide = state.selfcheck && !state.revealed.has(p.id);
+  return hide ? `${dirText} (${num})` : `${num} · ${p.name}`;
+}
+
+function updateModalPrepNav(){
+  const bar = $("#mPrepBar");
+  if(!bar || !state.mPrep) return;
+  const seq = getModalPrepSequence();
+  if(seq.length <= 1){
+    bar.style.display = "none";
+    return;
+  }
+  bar.style.display = "flex";
+  const idx = Math.max(0, seq.findIndex(x => x.id === state.mPrep.id));
+  const prevP = seq[(idx - 1 + seq.length) % seq.length];
+  const nextP = seq[(idx + 1) % seq.length];
+  $("#mPrepPos").textContent = `Препарат ${idx + 1} из ${seq.length}`;
+  $("#mPrevLbl").textContent = prepNavShortLabel(prevP, "Пред.");
+  $("#mNextLbl").textContent = prepNavShortLabel(nextP, "След.");
+  $("#mPrevPrep").title = `Предыдущий препарат: №${String(prevP.id).padStart(2,"0")} (Shift + ←)`;
+  $("#mNextPrep").title = `Следующий препарат: №${String(nextP.id).padStart(2,"0")} (Shift + →)`;
+}
+
+function stepModalPrep(delta){
+  if(!state.mPrep) return;
+  const seq = getModalPrepSequence();
+  if(seq.length <= 1) return;
+  const idx = Math.max(0, seq.findIndex(x => x.id === state.mPrep.id));
+  const target = seq[(idx + delta + seq.length) % seq.length];
+  if(target){
+    openModal(target.id, { keepOpen: true });
+    $("#overlay").scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+
+function renderModalTheoryLinks(p){
+  const qrefs = Array.isArray(p.theory_refs) ? p.theory_refs : [];
+  if(!qrefs.length) return "";
+  const chips = qrefs.map(qn => {
+    const ttl = getTheoryTitleCached(qn);
+    return `<a href="#q-${qn}" class="qref-chip qref" data-qref="${qn}" title="${esc(ttl || `Перейти к теоретическому вопросу №${qn}`)}">` +
+           `<span class="qc-num">См. в. ${qn}</span>` +
+           (ttl ? `<span class="qc-ttl">· ${esc(ttl)}</span>` : `<span>↗</span>`) +
+           `</a>`;
+  }).join("");
+  return `<div class="msec qrefs-box" id="mTheoryBox"><h3>📖 Теория по теме</h3><div class="qref-list">${chips}</div></div>`;
+}
+
+async function openModal(id, opts = {}){
   const p = state.all.find(x=>x.id===id);
   if(!p) return;
   state.mPrep = p;
@@ -1338,14 +1557,15 @@ async function openModal(id){
   rebuildModalImgs();
 
   const hidden = state.selfcheck && !state.revealed.has(p.id);
+  const numPrefix = `<span style="color:var(--accent);margin-right:6px">№${String(p.id).padStart(2,"0")}</span>`;
   const nameHtml = hidden
-    ? `<span class="q-name hidden-name" data-reveal="${p.id}" style="display:inline-block">${esc(p.name)}</span>`
-    : esc(p.name);
+    ? `${numPrefix}<span class="q-name hidden-name" data-reveal="${p.id}" style="display:inline-block">${esc(p.name)}</span>`
+    : `${numPrefix}${esc(p.name)}`;
   $("#mName").innerHTML = nameHtml;
   $("#mName").querySelector(".q-name.hidden-name")?.addEventListener("click",e=>{
     e.stopPropagation();
     state.revealed.add(p.id);
-    openModal(p.id); renderGrid();
+    openModal(p.id, { keepOpen: true }); renderGrid();
   });
 
   const parts = [
@@ -1355,11 +1575,15 @@ async function openModal(id){
     ...(p.topics||[]).map(t=>`<span class="badge topic">${esc(t)}</span>`),
   ];
   $("#mSub").innerHTML = parts.join("");
+  updateModalPrepNav();
 
   const secs = [];
+  if(Array.isArray(p.theory_refs) && p.theory_refs.length){
+    secs.push(renderModalTheoryLinks(p));
+  }
   const block = (cls,icon,title,text)=>{
     if(!text) return;
-    secs.push(`<div class="msec ${cls}"><h3>${icon} ${title}</h3><p>${esc(text)}</p></div>`);
+    secs.push(`<div class="msec ${cls}"><h3>${icon} ${title}</h3><p>${linkifyPrepRefs(esc(text))}</p></div>`);
   };
   block("stain","🧪","Окраска", p.staining ? p.staining : "");
   if(!p.staining) secs.push(`<div class="msec stain"><h3>🧪 Окраска</h3><p style="color:#94a3b8">${STAIN_MISSING}</p></div>`);
@@ -1369,11 +1593,42 @@ async function openModal(id){
   block("causes","⚠️","Причины", p.causes);
   block("comp","❗","Осложнения", p.complications);
   block("outcome","📌","Исходы", p.outcome);
+
+  const seq = getModalPrepSequence();
+  if(seq.length > 1){
+    secs.push(`<div class="mprep-foot">
+      <button type="button" class="mprep-btn" data-step-prep="-1">← Предыдущий препарат</button>
+      <button type="button" class="mprep-btn" data-step-prep="1">Следующий препарат →</button>
+    </div>`);
+  }
   $("#mSections").innerHTML = secs.join("");
+  $("#mSections").querySelectorAll("[data-step-prep]").forEach(btn => {
+    btn.addEventListener("click", () => stepModalPrep(Number(btn.dataset.stepPrep)));
+  });
+
+  // Фоново подгружаем заголовки вопросов теории для красивых подписей «См. в. N · Название», не задерживая открытие окна
+  if(Array.isArray(p.theory_refs) && p.theory_refs.length){
+    const needCommon = p.theory_refs.some(n => n <= 35) && !theoryData["theory-common"];
+    const needPrivate = p.theory_refs.some(n => n > 35) && !theoryData["theory-private"];
+    if(needCommon || needPrivate){
+      Promise.all([
+        needCommon ? loadTheory("theory-common", false) : Promise.resolve(),
+        needPrivate ? loadTheory("theory-private", false) : Promise.resolve(),
+      ]).then(() => {
+        if(state.mPrep && state.mPrep.id === id){
+          const box = $("#mTheoryBox");
+          if(box) box.outerHTML = renderModalTheoryLinks(p);
+        }
+      }).catch(()=>{});
+    }
+  }
 
   updateGallery();
-  $("#overlay").classList.add("open");
-  document.body.style.overflow = "hidden";
+  if(!$("#overlay").classList.contains("open")){
+    $("#overlay").classList.add("open");
+    document.body.style.overflow = "hidden";
+    if(!opts.keepOpen) $("#overlay").scrollTop = 0;
+  }
 
   // Подгружаем пакет высокого разрешения (v2 lazy decrypt), если он ещё не в кэше
   const allPaths = m.all.map(x => x.src);
@@ -1425,12 +1680,18 @@ function closeModal(){
   resetZoom();
 }
 $("#mClose").addEventListener("click",closeModal);
+$("#mPrevPrep").addEventListener("click",()=>stepModalPrep(-1));
+$("#mNextPrep").addEventListener("click",()=>stepModalPrep(1));
 $("#overlay").addEventListener("click",e=>{ if(e.target===$("#overlay")) closeModal(); });
 $("#gPrev").addEventListener("click",()=>{ if(state.mImgs.length){ state.mIdx=(state.mIdx-1+state.mImgs.length)%state.mImgs.length; updateGallery(); }});
 $("#gNext").addEventListener("click",()=>{ if(state.mImgs.length){ state.mIdx=(state.mIdx+1)%state.mImgs.length; updateGallery(); }});
 document.addEventListener("keydown",e=>{
   if(!$("#overlay").classList.contains("open")) return;
   if(e.key==="Escape") closeModal();
+  if((e.shiftKey || e.altKey) && e.key==="ArrowLeft"){ e.preventDefault(); stepModalPrep(-1); return; }
+  if((e.shiftKey || e.altKey) && e.key==="ArrowRight"){ e.preventDefault(); stepModalPrep(1); return; }
+  if(e.key==="[" || e.key==="х"){ stepModalPrep(-1); return; }
+  if(e.key==="]" || e.key==="ъ"){ stepModalPrep(1); return; }
   if(e.key==="ArrowLeft") $("#gPrev").click();
   if(e.key==="ArrowRight") $("#gNext").click();
 });
@@ -1519,7 +1780,7 @@ async function loadTheory(key, renderDom = true){
   if(SEC.mode === "secure"){
     items = await ensureSecJson(key, cfg.enc);
   }else{
-    const res = await fetchWithRetry(cfg.file, {}, 12000, 1);
+    const res = await fetchWithRetry(cfg.file + "?v=20261206", {}, 12000, 1);
     if(res.ok) items = await res.json();
   }
   if(!Array.isArray(items) || !items.length){
@@ -1707,20 +1968,141 @@ function buildExam(){
   });
 }
 
-async function goTo(tabKey, n){
+let backNavState = null;
+function setBackNav(st){
+  backNavState = st;
+  const pill = $("#backNavPill");
+  const goBtn = $("#backNavGo");
+  if(!pill || !goBtn) return;
+  if(!st){
+    pill.classList.remove("show");
+    return;
+  }
+  goBtn.textContent = st.label;
+  pill.classList.add("show");
+}
+$("#backNavClose")?.addEventListener("click", () => setBackNav(null));
+$("#backNavGo")?.addEventListener("click", async () => {
+  const st = backNavState;
+  setBackNav(null);
+  if(!st) return;
+  if(st.type === "prep"){
+    await switchTab("atlas");
+    openModal(st.id);
+  }else if(st.type === "question"){
+    await goTo(st.tabKey, st.n, { skipBack: true });
+  }else if(st.type === "exam"){
+    await switchTab("exam");
+  }
+});
+
+async function goTo(tabKey, n, opts = {}){
+  if($("#overlay").classList.contains("open") && state.mPrep && !opts.skipBack){
+    const mp = state.mPrep;
+    const hide = state.selfcheck && !state.revealed.has(mp.id);
+    const lbl = hide
+      ? `↩ Вернуться к препарату №${String(mp.id).padStart(2,"0")}`
+      : `↩ Вернуться к №${String(mp.id).padStart(2,"0")} · ${mp.name}`;
+    setBackNav({ type:"prep", id:mp.id, label:lbl });
+    closeModal();
+  }
   await switchTab(tabKey);
   const cfg = DATA_FILES[tabKey];
   if(!cfg) return;
   requestAnimationFrame(()=>{
-    const d = document.querySelector(cfg.el+` details[data-key="${cfg.prefix}:${n}"]`);
+    const root = document.querySelector(cfg.el);
+    if(!root) return;
+    let d = root.querySelector(`details[data-key="${cfg.prefix}:${n}"]`);
+    if(d && d.style.display === "none"){
+      const sInp = root.querySelector("[data-search]");
+      if(sInp && sInp.value){
+        sInp.value = "";
+        sInp.dispatchEvent(new Event("input", { bubbles:true }));
+      }
+      const allChip = root.querySelector('.tchips .chip[data-sec=""]');
+      if(allChip && !allChip.classList.contains("active")){
+        allChip.click();
+      }
+      d = root.querySelector(`details[data-key="${cfg.prefix}:${n}"]`);
+    }
     if(d){
       d.open = true;
       d.scrollIntoView({behavior:"smooth",block:"start"});
+      d.classList.remove("flash");
+      void d.offsetWidth;
       d.classList.add("flash");
-      setTimeout(()=>d.classList.remove("flash"),1500);
+      setTimeout(()=>d.classList.remove("flash"),1600);
     }
   });
 }
+
+async function goToQuestion(qn, fromEl){
+  const num = Number(qn);
+  if(!num || num < 1 || num > 98) return;
+  const destTab = num <= 35 ? "theory-common" : "theory-private";
+  // Если кликнули внутри другого открытого вопроса теории — предложим кнопку возврата к нему
+  if(!$("#overlay").classList.contains("open") && fromEl){
+    const curQa = fromEl.closest("details.qa[data-key]");
+    if(curQa){
+      const [pref, curN] = curQa.dataset.key.split(":");
+      if(Number(curN) !== num && (pref === "tc" || pref === "tp")){
+        setBackNav({
+          type: "question",
+          tabKey: pref === "tc" ? "theory-common" : "theory-private",
+          n: Number(curN),
+          label: `↩ Назад к вопросу №${curN}`,
+        });
+      }
+    }else if(fromEl.closest("#tab-exam")){
+      setBackNav({ type:"exam", label:"↩ Назад к чек-листу экзамена" });
+    }
+  }
+  await goTo(destTab, num, { skipBack: !$("#overlay").classList.contains("open") });
+}
+
+async function goToExamPr(pno){
+  if($("#overlay").classList.contains("open")) closeModal();
+  await switchTab("exam");
+  requestAnimationFrame(()=>{
+    const el = document.querySelector("#examContent");
+    if(!el) return;
+    const row = el.querySelector(`.chkrow[data-key="pr:${pno}"]`);
+    const desc = el.querySelector(`.chk-desc[data-desc="pr:${pno}"]`);
+    if(desc && !desc.classList.contains("open")){
+      desc.classList.add("open");
+      const pb = row?.querySelector(".chk-peek");
+      if(pb) pb.textContent = "скрыть";
+    }
+    if(row){
+      row.scrollIntoView({ behavior:"smooth", block:"center" });
+    }
+  });
+}
+
+document.addEventListener("click", e => {
+  const qLink = e.target.closest("a.qref[data-qref]");
+  if(qLink){
+    e.preventDefault();
+    e.stopPropagation();
+    goToQuestion(Number(qLink.dataset.qref), qLink);
+    return;
+  }
+  const pLink = e.target.closest("a.pref[data-pref]");
+  if(pLink){
+    e.preventDefault();
+    e.stopPropagation();
+    const pid = Number(pLink.dataset.pref);
+    if(pid) openModal(pid);
+    return;
+  }
+  const eLink = e.target.closest("a.eref[data-eref]");
+  if(eLink){
+    e.preventDefault();
+    e.stopPropagation();
+    const pno = Number(eLink.dataset.eref);
+    if(pno) goToExamPr(pno);
+  }
+});
 
 /* ---------- вкладка «Методические пособия» ---------- */
 let guidesData = null;
