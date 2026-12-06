@@ -225,17 +225,120 @@ details.qa.theory summary::after{top:14px}
 .qnum{flex:0 0 auto;min-width:36px;text-align:center;background:var(--accent-soft);color:var(--accent-dark);
   font-weight:700;border-radius:8px;padding:2px 8px;font-size:.82rem;margin-top:1px}
 .qtitle{flex:1;font-weight:600;font-size:.93rem;line-height:1.4}
-.ans.html{overflow-x:auto;font-size:.91rem;white-space:normal;line-height:1.64}
+.ans.html{overflow-x:auto;font-size:.91rem;white-space:normal;line-height:1.62;padding-top:4px}
 .ans.html h4{margin:14px 0 6px;font-size:.79rem;font-weight:800;text-transform:uppercase;letter-spacing:.45px;
   color:var(--accent-dark);padding-left:9px;border-left:3px solid var(--accent);line-height:1.35}
 .ans.html h4:first-child{margin-top:4px}
 .ans.html p{margin:7px 0}
 .ans.html ul,.ans.html ol{margin:6px 0 8px 22px}
-.ans.html li{margin-bottom:4px}
+.ans.html li{margin-bottom:5px}
 .ans.html table{border-collapse:collapse;margin:10px 0;font-size:.84rem}
 .ans.html th,.ans.html td{border:1px solid var(--border);padding:6px 10px;text-align:left}
 .ans.html th{background:#f1f5f9}
 .ans.html .pr-links{margin-top:10px;padding-top:8px;border-top:1px dashed var(--border);font-size:.84rem;color:var(--muted)}
+
+/* ---------- цветные карточки разделов и рубрик теории (в единой палитре с атласом) ---------- */
+.tsec{border:1px solid var(--border);border-radius:12px;margin:10px 0;overflow:hidden;background:#fff}
+.tsec:first-child{margin-top:2px}
+.tsec-title{display:flex;align-items:center;gap:7px;padding:7px 13px;font-size:.77rem;font-weight:800;
+  text-transform:uppercase;letter-spacing:.45px;border-bottom:1px solid var(--border)}
+.tsec-body{padding:10px 13px;display:flex;flex-direction:column;gap:8px}
+.tsec-intro{border-color:#cbd5e1}.tsec-intro>.tsec-title{background:#f8fafc;color:#1e293b}
+.tsec-mech{border-color:#99f6e4}.tsec-mech>.tsec-title{background:#f0fdfa;color:#0f766e;border-bottom-color:#ccfbf1}
+.tsec-stages{border-color:#bae6fd}.tsec-stages>.tsec-title{background:#f0f9ff;color:#0369a1;border-bottom-color:#e0f2fe}
+.tsec-morph{border-color:#ddd6fe}.tsec-morph>.tsec-title{background:linear-gradient(90deg,#ecfeff,#f5f3ff);color:#0e7490;border-bottom-color:#e0e7ff}
+.tsec-out{border-color:#bbf7d0;background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%)}
+.tsec-out>.tsec-title{background:linear-gradient(90deg,#fff7ed,#f0fdf4);color:#15803d;border-bottom-color:#dcfce7}
+.tsec-out>.tsec-body>.tpara{background:#f0fdf4;border-left:3.5px solid #22c55e;border-radius:8px;padding:8px 11px;color:#14532d;font-weight:500}
+
+.tpara{color:#1e293b;line-height:1.6}
+.tlist-ul{margin:2px 0 2px 20px;padding:0;color:#1e293b}
+.tlist-ul li{margin-bottom:5px}
+
+/* цветные плашки рубрик: Макро, Микро, Этиология, Классификация, Осложнения, Исходы, Причины смерти */
+.tcall{border-radius:10px;padding:8px 12px;border:1px solid transparent;border-left-width:3.5px}
+.tcall-head{margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.tcall-body{color:#1e293b;line-height:1.58}
+.tbadge{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:.73rem;
+  font-weight:800;letter-spacing:.3px;text-transform:uppercase}
+
+.tcall-macro{background:#faf5ff;border-color:#f3e8ff;border-left-color:#9333ea}
+.tb-macro{background:#f3e8ff;color:#6b21a8}
+
+.tcall-micro,.tcall-morph{background:#ecfeff;border-color:#cffafe;border-left-color:#0891b2}
+.tb-micro,.tb-morph{background:#cffafe;color:#0e7490}
+
+.tcall-cells{background:#eef2ff;border-color:#e0e7ff;border-left-color:#6366f1}
+.tb-cells{background:#e0e7ff;color:#3730a3}
+
+.tcall-def{background:#f0fdfa;border-color:#ccfbf1;border-left-color:#0d9488}
+.tb-def{background:#ccfbf1;color:#115e59}
+
+.tcall-causes{background:#fff1f2;border-color:#ffe4e6;border-left-color:#e11d48}
+.tb-causes{background:#ffe4e6;color:#be123c}
+
+.tcall-class{background:#fffbeb;border-color:#fef3c7;border-left-color:#d97706}
+.tb-class{background:#fef3c7;color:#92400e}
+
+.tcall-mech{background:#f0f9ff;border-color:#e0f2fe;border-left-color:#0284c7}
+.tb-mech{background:#e0f2fe;color:#075985}
+
+.tcall-clinic{background:#eff6ff;border-color:#dbeafe;border-left-color:#2563eb}
+.tb-clinic{background:#dbeafe;color:#1e40af}
+
+.tcall-comp{background:#fff7ed;border-color:#ffedd5;border-left-color:#ea580c}
+.tb-comp{background:#ffedd5;color:#c2410c}
+
+.tcall-death{background:#fef2f2;border-color:#fee2e2;border-left-color:#dc2626}
+.tb-death{background:#fee2e2;color:#991b1b}
+
+.tcall-outcome{background:#f0fdf4;border-color:#dcfce7;border-left-color:#16a34a}
+.tb-outcome{background:#dcfce7;color:#15803d}
+
+.tcall-outcomp{background:linear-gradient(90deg,#fff7ed 0%,#f0fdf4 100%);border-color:#fed7aa;border-left-color:#ea580c}
+.tb-outcomp{background:#ffedd5;color:#9a3412}
+
+.tcall-note{background:#f8fafc;border-color:#e2e8f0;border-left-color:#64748b}
+.tb-note{background:#e2e8f0;color:#334155}
+
+/* подгруппы (напр., Мукоидное / Фибриноидное / Амилоидное набухание в Q04, Острый / Хронический ПН в Q67) */
+.tsubgroup{border:1px dashed #cbd5e1;border-radius:10px;padding:9px 11px;background:#fcfdff;display:flex;flex-direction:column;gap:7px}
+.tsubhead{font-weight:800;font-size:.9rem;color:#0f172a;padding-bottom:3px;border-bottom:1px solid #e2e8f0}
+
+/* нумерованные перечни 1) 2) 3) и буквенные а) б) в) */
+.tnum-intro{font-weight:600;color:#0f172a;margin-bottom:4px}
+.tnum-list{display:flex;flex-direction:column;gap:5px}
+.tnum-row{display:flex;align-items:flex-start;gap:8px;line-height:1.55}
+.tnum{flex:0 0 auto;min-width:24px;text-align:center;background:var(--accent-soft);color:var(--accent-dark);
+  font-weight:800;font-size:.76rem;padding:1px 6px;border-radius:6px;margin-top:2px}
+.tnum-txt{flex:1;min-width:0}
+.tlet{display:inline-block;background:#e0f2fe;color:#0369a1;font-weight:800;font-size:.76rem;padding:0 6px;
+  border-radius:5px;margin-right:2px}
+
+/* карточки морфологических вариантов (Постнекротический / Портальный / Билиарный и т.д.) */
+.tvar-list{display:flex;flex-direction:column;gap:6px}
+.tvar-row{background:#f8fafc;border:1px solid #e2e8f0;border-left:3px solid var(--accent);border-radius:8px;
+  padding:6px 10px;line-height:1.55}
+.tvar-name{font-weight:800;color:var(--accent-dark)}
+
+/* подсветка образных патоморфологических терминов в кавычках («волосатое сердце», «тигровое сердце»...) */
+.tterm{background:#fef9c3;color:#854d0e;padding:0 3px;border-radius:4px;font-weight:600}
+
+/* внутристрочные мини-бейджи макро / микро / исходы / осложнения */
+.ibadge{display:inline-flex;align-items:center;gap:3px;padding:0 7px;border-radius:6px;font-size:.76rem;font-weight:800}
+.ib-macro{background:#f3e8ff;color:#6b21a8}
+.ib-micro{background:#cffafe;color:#0e7490}
+.ib-out{background:#dcfce7;color:#15803d}
+.ib-comp{background:#ffedd5;color:#c2410c}
+
+/* мягкие цветные акценты также для карточек секций в окне микропрепарата */
+.msec.micro{background:#f0fdff;border-color:#bae6fd;border-left:3.5px solid #0891b2}
+.msec.macro{background:#faf5ff;border-color:#e9d5ff;border-left:3.5px solid #9333ea}
+.msec.stain{background:#fffbeb;border-color:#fde68a;border-left:3.5px solid #d97706}
+.msec.causes{background:#fff1f2;border-color:#fecdd3;border-left:3.5px solid #e11d48}
+.msec.comp{background:#fff7ed;border-color:#fed7aa;border-left:3.5px solid #ea580c}
+.msec.outcome{background:#f0fdf4;border-color:#bbf7d0;border-left:3.5px solid #16a34a}
+
 details.flash{animation:flashbg 1.6s ease}
 @keyframes flashbg{0%{background:#fef08a}100%{background:transparent}}
 
@@ -1041,9 +1144,7 @@ function startApp(){
   }
   loadData();
   ensureCovers(state.viewMode).then(() => scheduleIdlePrefetch());
-  const initialTab = ["atlas","theory-common","theory-private","guides","exam"]
-    .includes(location.hash.replace("#","")) ? location.hash.replace("#","") : "atlas";
-  switchTab(initialTab);
+  applyHashRoute(location.hash.replace("#",""), true);
 }
 
 async function boot(){
@@ -1468,15 +1569,15 @@ function rebuildModalImgs(){
 
 function linkifyPrepRefs(escapedText){
   if(!escapedText) return "";
-  return escapedText.replace(/([Сс]м\.?\s+)?(\bв\.\s*\d{1,2}(?:\s*,\s*в\.\s*\d{1,2})*)/g, (m, lead, listStr) => {
+  let s = escapedText;
+  s = s.replace(/(«[^»\n]{2,44}»)/g, '<span class="tterm">$1</span>');
+  s = s.replace(/(^|\n|[\s;(])([а-е])\)\s+/g, '$1<span class="tlet">$2)</span> ');
+  return s.replace(/([Сс]м\.?\s+)?(\bв\.\s*\d{1,2}(?:\s*,\s*в\.\s*\d{1,2})*)/g, (m, lead, listStr) => {
     const hasLead = !!(lead && lead.trim());
     const cap = hasLead && lead.trim().startsWith("С");
     const nums = [...listStr.matchAll(/в\.\s*(\d{1,2})/g)].map(x => Number(x[1]));
     if(!nums.length) return m;
-    const links = nums.map((qn, idx) => {
-      const lbl = (idx === 0 && !hasLead) ? `в. ${qn}` : `в. ${qn}`;
-      return `<a href="#q-${qn}" class="qref" data-qref="${qn}" title="Перейти к теоретическому вопросу №${qn}">${lbl}</a>`;
-    });
+    const links = nums.map(qn => `<a href="#q-${qn}" class="qref" data-qref="${qn}" title="Перейти к теоретическому вопросу №${qn}">в. ${qn}</a>`);
     return (hasLead ? (cap ? "См. " : "см. ") : "") + links.join(", ");
   });
 }
@@ -2255,19 +2356,34 @@ async function ensureTabLoaded(name){
   return tabInflight[name];
 }
 
-/* переключение вкладок (с поддержкой кнопки «назад» через #hash и ленивой подгрузкой) */
+/* переключение вкладок и глубокие ссылки (#q-NN, #p-NN, #pr-NN) */
 async function switchTab(name){
   document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));
   document.querySelectorAll(".tab-panel").forEach(p=>p.classList.toggle("active",p.id==="tab-"+name));
   if(location.hash !== "#"+name) history.replaceState(null,"","#"+name);
   await ensureTabLoaded(name);
 }
+async function applyHashRoute(raw, isInit = false){
+  const h = (raw || "").trim();
+  const mq = h.match(/^q-(\d{1,2})$/);
+  if(mq){ await goToQuestion(Number(mq[1]), null); return; }
+  const mp = h.match(/^p-(\d{1,2})$/);
+  if(mp){
+    await switchTab("atlas");
+    const tryOpen = () => { if(state.all.length) openModal(Number(mp[1])); else setTimeout(tryOpen, 80); };
+    tryOpen();
+    return;
+  }
+  const mpr = h.match(/^pr-(\d{1,2})$/);
+  if(mpr){ await goToExamPr(Number(mpr[1])); return; }
+  if(document.getElementById("tab-"+h)){ await switchTab(h); return; }
+  if(isInit) await switchTab("atlas");
+}
 document.querySelectorAll("#tabs button").forEach(b=>{
   b.addEventListener("click",()=>switchTab(b.dataset.tab));
 });
 window.addEventListener("hashchange",()=>{
-  const name = location.hash.replace("#","");
-  if(document.getElementById("tab-"+name)) switchTab(name);
+  applyHashRoute(location.hash.replace("#",""), false);
 });
 
 /* старт: определяем режим (защищённый/открытый) и запускаемся */
